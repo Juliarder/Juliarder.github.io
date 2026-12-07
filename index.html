@@ -7,6 +7,21 @@
   <meta name="theme-color" content="#0b1020">
   <title>Юлиан Лодкин — разработчик цифровых продуктов</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .project-new .project-visual {
+      min-height: 330px;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--project-accent) 15%, transparent), transparent 67%), #0d1423;
+      padding: 18px;
+    }
+    .portfolio-visual svg {
+      width: min(100%, 440px);
+      height: auto;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .project-new .project-visual { min-height: 0; padding: 12px; }
+    }
+  </style>
 </head>
 <body>
   <div class="page-noise"></div>
@@ -41,9 +56,9 @@
         </h1>
 
         <p class="hero-lead">
-          Telegram-боты, backend-сервисы, веб-админки, Android-приложения
-          и автоматизация для бизнеса. Беру задачу целиком: логика, интерфейс,
-          код, база данных, интеграции и deployment.
+          Разрабатываю приложения, веб-сервисы и инструменты для автоматизации.
+          Проектирую интерфейс и серверную часть, подключаю интеграции,
+          тестирую основные сценарии и выпускаю рабочую версию.
         </p>
 
         <div class="hero-actions">
@@ -53,16 +68,16 @@
 
         <div class="hero-metrics">
           <div>
-            <strong>3</strong>
-            <span>сильных кейса</span>
+            <strong>7</strong>
+            <span>проектов в портфолио</span>
           </div>
           <div>
             <strong>1</strong>
             <span>приложение в RuStore</span>
           </div>
           <div>
-            <strong>Full cycle</strong>
-            <span>идея → production</span>
+            <strong>Полный цикл</strong>
+            <span>от прототипа до запуска</span>
           </div>
         </div>
       </div>
@@ -117,11 +132,11 @@
       <div class="section-heading reveal">
         <div>
           <p class="kicker">Избранные проекты</p>
-          <h2>Не учебные обещания — <span>рабочие результаты.</span></h2>
+          <h2>Приложения, сервисы <span>и прототипы.</span></h2>
         </div>
         <p>
-          Три сильных проекта: мобильный продукт, B2B-автоматизация с backend
-          и коммерческий web-концепт с интерактивной бизнес-логикой.
+          Собственные продукты и демонстрационные проекты. В каждой карточке
+          указано, что уже работает и на какой стадии проект.
         </p>
       </div>
 
@@ -150,21 +165,19 @@
         <div class="project-content">
           <div class="project-topline">
             <span class="project-number">01</span>
-            <span class="project-type">Android · Product</span>
+            <span class="project-type">Android · Опубликовано</span>
           </div>
           <h3>Destiny 22</h3>
           <p class="project-description">
-            Android-приложение, созданное с нуля и доведённое до публикации
-            в RuStore. Проект включает собственную расчётную логику,
-            профили, несколько функциональных разделов, Free/Premium-модель,
-            временный доступ за рекламу, подготовку платежей и backend-архитектуру.
+            Android-приложение для расчёта «Матрицы судьбы» по дате рождения.
+            В нём можно сохранить профили, посмотреть совместимость двух людей
+            и открыть расчёт на выбранный день. Приложение опубликовано в RuStore.
           </p>
 
           <div class="project-points">
             <span>Продуктовая логика</span>
             <span>Android</span>
             <span>Монетизация</span>
-            <span>46k+ проверок</span>
             <span>RuStore</span>
           </div>
 
@@ -201,13 +214,13 @@
         <div class="project-content">
           <div class="project-topline">
             <span class="project-number">02</span>
-            <span class="project-type">Python · Backend · B2B</span>
+            <span class="project-type">Telegram · Демо</span>
           </div>
           <h3>ClientFlow</h3>
           <p class="project-description">
-            Система приёма и обработки заявок для малого бизнеса:
-            Telegram-бот, FastAPI backend, PostgreSQL, защищённая веб-админка,
-            статусы, уведомления клиентам и production deployment.
+            Клиент оставляет заявку в Telegram, а команда обрабатывает её
+            в веб-панели. Система хранит историю и сообщает клиенту,
+            когда статус изменился.
           </p>
 
           <div class="project-points">
@@ -225,7 +238,7 @@
           </div>
 
           <div class="project-links">
-            <a class="text-link" href="https://clientflow-demo-6nta.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+            <a class="text-link" href="https://clientflow-demo-6nta.onrender.com" target="_blank" rel="noopener">Открыть демо ↗</a>
             <a class="text-link secondary-link" href="https://github.com/Juliarder/clientflow_bot" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
           <p class="demo-note">Демо размещено на бесплатном Render и может просыпаться до ~1 минуты.</p>
@@ -257,13 +270,13 @@
         <div class="project-content">
           <div class="project-topline">
             <span class="project-number">03</span>
-            <span class="project-type">Web · UI/UX · Business</span>
+            <span class="project-type">Веб · Демо</span>
           </div>
           <h3>Nexus Systems</h3>
           <p class="project-description">
-            Коммерческий B2B-концепт сайта инженерной компании: адаптивный интерфейс,
-            интерактивный подбор решений, калькулятор предварительного бюджета,
-            перенос расчёта в заявку и подготовленный API-адаптер для backend.
+            Демонстрационный сайт с конфигуратором услуг. Посетитель
+            подбирает решение, получает предварительный расчёт стоимости
+            и переносит его в заявку без повторного ввода.
           </p>
 
           <div class="project-points">
@@ -277,14 +290,137 @@
 
           <div class="project-result">
             <strong>Что показывает</strong>
-            <p>Полный цикл коммерческой web-разработки: структура, UI/UX, интерактив, адаптивность и публичный deployment.</p>
+            <p>Адаптивный интерфейс и сценарий от выбора услуг до заполнения заявки.</p>
           </div>
 
           <div class="project-links">
-            <a class="text-link" href="https://juliarder.github.io/nexus-systems/" target="_blank" rel="noopener">Live demo ↗</a>
+            <a class="text-link" href="https://juliarder.github.io/nexus-systems/" target="_blank" rel="noopener">Открыть демо ↗</a>
             <a class="text-link secondary-link" href="https://github.com/Juliarder/nexus-systems" target="_blank" rel="noopener">Исходники ↗</a>
           </div>
           <p class="demo-note">Nexus Systems — вымышленный портфолио-концепт. Кейсы и расчёты внутри демонстрационные.</p>
+        </div>
+      </article>
+
+
+      <article id="code-and-chill" class="project project-new reveal">
+        <div class="project-visual portfolio-visual" style="--project-accent:#79e2b9">
+            <svg viewBox="0 0 440 280" width="440" height="280" aria-hidden="true" focusable="false">
+              <rect x="18" y="18" width="404" height="244" rx="22" fill="#101f24" stroke="#79e2b9" stroke-opacity=".35"/>
+              <text x="44" y="62" fill="#79e2b9" font-size="15" font-weight="700" letter-spacing="1.2">ПРОГРАММИРОВАНИЕ</text>
+              <path d="M119 107h100m-100 25h155m-155 25h117m-117 25h173" stroke="#79e2b9" stroke-width="7" stroke-linecap="round"/><path d="m88 111-8 9 8 9m222-18 8 9-8 9" stroke="#bcebdd" fill="none" stroke-width="3"/>
+              <text x="67" y="236" fill="#e1e9fa" font-size="14">Python</text>
+              <text x="175" y="236" fill="#e1e9fa" font-size="14">JavaScript</text>
+              <text x="283" y="236" fill="#e1e9fa" font-size="14">Задачи</text>
+            </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-topline">
+            <span class="project-number">04</span>
+            <span class="project-type">Android · Тестовая сборка</span>
+          </div>
+          <h3>Code &amp; Chill</h3>
+          <p class="project-description">Игра для тех, кто хочет разобраться в коде короткими подходами. В кампании 250 уровней, а в свободной мастерской можно писать и запускать Python и JavaScript.</p>
+          <div class="project-points">
+            <span>Android</span>
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>Генератор задач</span>
+          </div>
+          <div class="project-result">
+            <strong>Статус</strong>
+            <p>Тестовая Android-сборка. Публичная загрузка пока недоступна.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="pozhnormy" class="project project-new reveal">
+        <div class="project-visual portfolio-visual" style="--project-accent:#f6bc86">
+            <svg viewBox="0 0 440 280" width="440" height="280" aria-hidden="true" focusable="false">
+              <rect x="18" y="18" width="404" height="244" rx="22" fill="#272021" stroke="#f6bc86" stroke-opacity=".35"/>
+              <text x="44" y="62" fill="#f6bc86" font-size="15" font-weight="700" letter-spacing="1.2">СПРАВОЧНИК И ТРЕНАЖЁР</text>
+              <path d="M96 99h107q14 0 17 10 5-10 18-10h106v105H240q-14 0-20 7-6-7-20-7H96z" fill="#382c2d" stroke="#f6bc86" stroke-width="2"/><path d="M220 109v95m-96-74h68m-68 23h54m-54 23h61m52-46h72m-72 23h60m-60 23h73" fill="none" stroke="#f6bc86" stroke-opacity=".62" stroke-width="3" stroke-linecap="round"/>
+              <text x="78" y="236" fill="#e1e9fa" font-size="14">Редакции СП</text>
+              <text x="238" y="236" fill="#e1e9fa" font-size="14">Мини-уроки</text>
+            </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-topline">
+            <span class="project-number">05</span>
+            <span class="project-type">Android · Тестовая сборка</span>
+          </div>
+          <h3>ПожНормы</h3>
+          <p class="project-description">Тренажёр по нормам пожарной безопасности. Можно читать своды правил в приложении, выбирать редакцию, проходить мини-уроки по темам и закреплять материал вопросами.</p>
+          <div class="project-points">
+            <span>Android</span>
+            <span>Поиск по документам</span>
+            <span>Редакции</span>
+            <span>Мини-уроки</span>
+          </div>
+          <div class="project-result">
+            <strong>Статус</strong>
+            <p>Тестовая сборка. Справочник не заменяет официальные документы.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="sprut2lab" class="project project-new reveal">
+        <div class="project-visual portfolio-visual" style="--project-accent:#8bc5ff">
+            <svg viewBox="0 0 440 280" width="440" height="280" aria-hidden="true" focusable="false">
+              <rect x="18" y="18" width="404" height="244" rx="22" fill="#141e31" stroke="#8bc5ff" stroke-opacity=".35"/>
+              <text x="44" y="62" fill="#8bc5ff" font-size="15" font-weight="700" letter-spacing="1.2">УЧЕБНЫЙ СИМУЛЯТОР</text>
+              <path d="M120 144h66v-32h42m25 69h51v-31h23m-119-26v63h44" fill="none" stroke="#8bc5ff" stroke-width="3"/><g fill="#203653" stroke="#8bc5ff" stroke-width="2"><rect x="76" y="126" width="62" height="38" rx="7"/><rect x="218" y="96" width="81" height="35" rx="7"/><rect x="210" y="175" width="79" height="35" rx="7"/><rect x="319" y="130" width="42" height="37" rx="7"/></g>
+              <text x="67" y="236" fill="#e1e9fa" font-size="14">Схема</text>
+              <text x="175" y="236" fill="#e1e9fa" font-size="14">Сценарий</text>
+              <text x="283" y="236" fill="#e1e9fa" font-size="14">Журнал</text>
+            </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-topline">
+            <span class="project-number">06</span>
+            <span class="project-type">Windows · Прототип</span>
+          </div>
+          <h3>Sprut2Lab</h3>
+          <p class="project-description">Учебная лаборатория по пожарной автоматике для Windows: на рабочем поле можно собирать виртуальные схемы, менять настройки приборов и разбирать события в журнале.</p>
+          <div class="project-points">
+            <span>Windows</span>
+            <span>Редактор схем</span>
+            <span>Симуляция</span>
+            <span>Учебные сценарии</span>
+          </div>
+          <div class="project-result">
+            <strong>Статус</strong>
+            <p>Независимый прототип. Не заменяет проверку на реальном оборудовании.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="safety-sos" class="project project-new reveal">
+        <div class="project-visual portfolio-visual" style="--project-accent:#f1a3b8">
+            <svg viewBox="0 0 440 280" width="440" height="280" aria-hidden="true" focusable="false">
+              <rect x="18" y="18" width="404" height="244" rx="22" fill="#281b2b" stroke="#f1a3b8" stroke-opacity=".35"/>
+              <text x="44" y="62" fill="#f1a3b8" font-size="15" font-weight="700" letter-spacing="1.2">ОТ ПРИЛОЖЕНИЯ ДО ОПЕРАТОРА</text>
+              <path d="M111 150h220" stroke="#f1a3b8" stroke-opacity=".55" stroke-width="3"/><g fill="#3f2841" stroke="#f1a3b8" stroke-width="2"><circle cx="112" cy="150" r="20"/><circle cx="220" cy="150" r="20"/><circle cx="328" cy="150" r="20"/></g><path d="M112 140v12m0 7v1m98-9 7 7 13-14m90 7 7 7 13-14" stroke="#f1a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <text x="67" y="236" fill="#e1e9fa" font-size="14">Тревога</text>
+              <text x="175" y="236" fill="#e1e9fa" font-size="14">Принято</text>
+              <text x="283" y="236" fill="#e1e9fa" font-size="14">Закрыто</text>
+            </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-topline">
+            <span class="project-number">07</span>
+            <span class="project-type">Android · Прототип</span>
+          </div>
+          <h3>Безопасность · SOS</h3>
+          <p class="project-description">Прототип сервиса личной безопасности: тестовая тревога из Android-приложения поступает в панель оператора, а пользователь видит, когда её приняли и закрыли.</p>
+          <div class="project-points">
+            <span>Android</span>
+            <span>Веб-панель</span>
+            <span>Локальный сервер</span>
+          </div>
+          <div class="project-result">
+            <strong>Статус</strong>
+            <p>Демонстрация с имитацией событий. Реальных вызовов и выезда служб нет.</p>
+          </div>
         </div>
       </article>
 
@@ -311,7 +447,7 @@
         <div class="service-card reveal delay-1">
           <span class="service-icon">02</span>
           <h3>Backend и админки</h3>
-          <p>FastAPI, REST API, PostgreSQL, авторизация, бизнес-логика, панели управления и deployment.</p>
+          <p>Серверная логика, базы данных, интеграции и панели, в которых команда может сама управлять процессами.</p>
         </div>
         <div class="service-card reveal delay-2">
           <span class="service-icon">03</span>
@@ -330,18 +466,16 @@
       <div class="about-card reveal">
         <div class="about-copy">
           <p class="kicker">Обо мне</p>
-          <h2>Техническое мышление + продуктовый подход.</h2>
+          <h2>Разрабатываю приложения и веб-сервисы.</h2>
           <p>
-            Мне интереснее всего создавать систему с нуля: понять задачу,
-            спроектировать решение, собрать рабочий продукт и довести его
-            до реального запуска. Я быстро осваиваю новые технологии
-            под конкретную задачу и предпочитаю измеримый результат
-            вместо бесконечной разработки «в стол».
+            Беру на себя разработку от первой версии до запуска: продумываю
+            сценарии, проектирую интерфейс и серверную часть, проверяю,
+            как продукт работает в руках пользователя.
           </p>
           <p>
-            Сейчас развиваюсь в направлении разработки цифровых продуктов,
-            backend и автоматизации. Обучаюсь по специальности
-            «Информационные системы и программирование».
+            Выпустил Android-приложение Destiny 22 в RuStore и собрал ClientFlow,
+            систему обработки заявок с Telegram-ботом и веб-панелью.
+            В портфолио также показываю рабочие прототипы и то, что в них уже можно проверить.
           </p>
         </div>
 
@@ -383,7 +517,7 @@
         <div>
           <span>04</span>
           <h3>Запускаю</h3>
-          <p>Deployment, проверка production-сценария и дальнейшее развитие продукта.</p>
+          <p>Публикую рабочую версию, проверяю ключевые сценарии после запуска и дорабатываю по обратной связи.</p>
         </div>
       </div>
     </section>
