@@ -148,3 +148,21 @@ details[open] .plus::after {transform:none}
 @media(max-width:665px){.header{min-height:auto}.codora-hero{grid-template-columns:1fr;padding:24px 20px;margin-top:18px;border-radius:15px}.codora-hero h1{font-size:clamp(2.14rem,8vw,3rem)}.hero-break{display:none}.codora-hero .lead{font-size:1rem}.codora-orbit{width:295px;opacity:.47;right:-120px;top:125px}.codora-home .case-grid,.codora-home .codora-cases .case-grid{grid-template-columns:1fr}.codora-process li{padding-block:8px}}
 @media(min-width:1050px){.codora-hero{grid-template-columns:1.7fr 1fr;gap:clamp(38px,4vw,55px)}.codora-hero h1{font-size:clamp(3.1rem,4.05vw,3.55rem)}}
 @media(min-width:375px) and (max-width:665px){.header nav{gap:0 clamp(8px,2.1vw,14px)}.header nav a{font-size:.84rem}}
+
+/* Codora Studio wordmark — approved brand identity. */
+.header .brand {
+  position:relative;
+  display:block;
+  inline-size:clamp(128px,25vw,186px);
+  block-size:44px;
+  flex:none;
+  background:url('/assets/codora-studio-wordmark.svg') left center / contain no-repeat;
+}
+.header .brand > span {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
