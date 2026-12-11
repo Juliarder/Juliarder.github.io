@@ -186,3 +186,16 @@ html { scroll-padding-top: 100px; }
     padding-top:calc(12px + env(safe-area-inset-top, 0px));
   }
 }
+
+/* Keep the footer at the edge on short pages, without covering content. */
+body {
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+}
+body > .wrap.header, body > main, body > .wrap.footer { flex-shrink:0; }
+body > .wrap.footer {
+  margin-top:auto;
+  padding-bottom:calc(39px + env(safe-area-inset-bottom, 0px));
+}
