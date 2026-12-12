@@ -26,6 +26,14 @@ aside{padding:1rem 0 1.4rem;color:var(--muted)}summary{cursor:pointer;min-height
 .map-point{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;gap:1px;min-width:52px;min-height:44px;padding:.2rem .4rem;border:1px solid #bacaf0;border-radius:12px;background:white;color:#243b82;line-height:1.15;font-size:.81rem}
 .map-point strong{font-size:1.18rem}.map-point[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}.map-hint{text-align:center}.topic-block{margin-top:1rem}.topic-block .positions{margin-top:.65rem}
 @media(max-width:425px){.nav{font-size:.875rem}.map-point{font-size:.72rem}.map-point strong{font-size:1.05rem}}
+
+.profiles{margin-top:1rem;border-top:1px solid var(--line);padding-top:.65rem}
+.profile-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.profile-tools button{min-height:44px}
+select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px solid #bbc9e7;border-radius:12px;background:#fbfcff;color:var(--ink);font:inherit;padding:.45rem .65rem}
+.profile-edit{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:.85rem;background:#f7f9ff}
+.profile-edit .primary{margin:.65rem 0 0}.profile-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-top:.54rem}
+.profile-controls label{flex:1 1 13rem}.profile-controls button{flex:0 1 auto}
+#pair-choice{grid-column:1/-1}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><span class="studio">Codora Studio</span></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
@@ -35,9 +43,20 @@ aside{padding:1rem 0 1.4rem;color:var(--muted)}summary{cursor:pointer;min-height
 <form id="calc" novalidate><div class="fields">
 <label id="first-label">Ваша дата рождения<input id="first" type="date" min="1900-01-01" required></label>
 <label id="calendar-label" hidden>Дата для расчёта<input id="calendar-date" type="date" min="1900-01-01" max="2099-12-31" disabled></label>
+<label id="pair-choice" hidden>Второй человек<select id="pair-profile" disabled><option value="">Ввести дату вручную</option></select></label>
 <label id="second-label" hidden>Дата рождения партнёра<input id="second" type="date" min="1900-01-01" disabled></label></div>
 <p id="error" class="error" role="alert" hidden></p>
 <button class="primary" type="submit">Рассчитать</button><p class="small">Даты обрабатываются в браузере. Мы не отправляем их на сервер.</p><p id="calendar-note" class="small" hidden>Здесь показана общая энергия дня, не персональный Premium-календарь.</p></form>
+<details class="profiles" id="profiles"><summary>Мои профили</summary>
+<p class="small">Имена и даты сохраняются в этом браузере, без аккаунта и синхронизации с Android.</p>
+<div class="profile-controls"><label>Сохранённый профиль<select id="saved-profile"><option value="">Ввести дату вручную</option></select></label><button type="button" class="secondary" id="new-profile">Новый профиль</button></div>
+<div class="profile-tools" id="profile-tools" hidden><button type="button" class="secondary" id="edit-profile">Изменить</button><button type="button" class="secondary" id="delete-profile">Удалить</button></div>
+<form id="profile-editor" class="profile-edit" novalidate hidden>
+<h3 id="profile-title">Новый профиль</h3><div class="fields">
+<label>Имя или подпись<input id="profile-name" type="text" maxlength="60" autocomplete="off"></label>
+<label>Дата рождения профиля<input id="profile-date" type="date" min="1900-01-01"></label></div>
+<button type="submit" class="primary">Сохранить профиль</button> <button type="button" class="secondary" id="cancel-profile">Отмена</button></form>
+<p class="small" id="profile-feedback" role="status"></p></details>
 <noscript><p class="error">Включите JavaScript в браузере, чтобы выполнить расчёт.</p></noscript></section>
 <section id="result" class="card" aria-labelledby="result-title" hidden>
 <div class="result-head"><div><h2 id="result-title" tabindex="-1"></h2><p id="summary" class="small"></p></div><div id="number" class="number" aria-hidden="true"></div></div>
@@ -81,9 +100,83 @@ const titles={personal:['Личная матрица','Введите дату �
 const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Опыт','Общий путь','Главная тема'],daily:['Энергия дня'],calendar:['Общая энергия даты']};
 const mapXY=[[18.6,49],[50,9.5],[81.4,49],[50,87.5],[50,49]];
 let labelList=[];
-let mode='personal', values=[], selected=0;
+let mode='personal', values=[], selected=0, editing=null;
+const storageKey='codora.destiny22.profiles.v1';
+function readProfiles(){
+ try{
+  const x=JSON.parse(localStorage.getItem(storageKey)||'{}');
+  const records=Array.isArray(x.records)?x.records.filter(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&date(r.birth)).slice(0,100):[];
+  return {records,active:records.some(r=>r.id===x.active)?x.active:''};
+ }catch{return {records:[],active:''}}
+}
+let state=readProfiles();
+function persist(next){
+ try{localStorage.setItem(storageKey,JSON.stringify(next));state=next;return true}
+ catch{$('profile-feedback').textContent='Браузер не разрешил сохранить изменения. Проверьте настройки хранения.';return false}
+}
+function findProfile(id){return state.records.find(x=>x.id===id)}
+function populate(select,entries,selectedId){
+ select.replaceChildren(new Option('Ввести дату вручную',''));
+ entries.forEach(x=>select.append(new Option(x.name,x.id)));
+ select.value=entries.some(x=>x.id===selectedId)?selectedId:'';
+}
+function syncPair(){
+ const s=$('pair-profile'),other=findProfile(s.value);
+ $('pair-choice').hidden=mode!=='pair'||s.options.length<2;
+ s.disabled=$('pair-choice').hidden;
+ $('second-label').hidden=mode!=='pair'||!!other;
+ $('second').disabled=$('second-label').hidden;
+ $('second').required=!$('second').disabled;
+}
+function renderProfiles(){
+ const preferred=$('pair-profile').value;
+ populate($('saved-profile'),state.records,state.active);
+ populate($('pair-profile'),state.records.filter(x=>x.id!==state.active),preferred);
+ $('profile-tools').hidden=!findProfile(state.active);
+ syncPair();
+}
+function useCurrent(){
+ const current=findProfile(state.active);
+ if(current)$('first').value=current.birth;
+ else $('first').value='';
+ renderProfiles();reset();
+}
+function editor(profile){
+ editing=profile?.id||'';
+ $('profile-title').textContent=editing?'Изменить профиль':'Новый профиль';
+ $('profile-name').value=profile?.name||'';
+ $('profile-date').max=today();$('profile-date').value=profile?.birth||$('first').value;
+ $('profile-editor').hidden=false;$('profile-feedback').textContent='';$('profile-name').focus();
+}
+$('new-profile').addEventListener('click',()=>editor());
+$('edit-profile').addEventListener('click',()=>{const p=findProfile(state.active);if(p)editor(p)});
+$('cancel-profile').addEventListener('click',()=>{$('profile-editor').hidden=true;editing=null;$('new-profile').focus()});
+$('saved-profile').addEventListener('change',()=>{
+ if(!persist({...state,active:$('saved-profile').value})){renderProfiles();return}
+ $('profile-editor').hidden=true;editing=null;useCurrent();
+});
+$('pair-profile').addEventListener('change',()=>{syncPair();reset()});
+$('delete-profile').addEventListener('click',()=>{
+ const p=findProfile(state.active);if(!p||!confirm('Удалить профиль «'+p.name+'» из этого браузера?'))return;
+ if(!persist({records:state.records.filter(x=>x.id!==p.id),active:''}))return;
+ $('profile-editor').hidden=true;editing=null;useCurrent();$('profile-feedback').textContent='Профиль удалён.';
+});
+$('profile-editor').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('profile-name').value.trim(), birth=$('profile-date').value;
+ if(!name||name.length>60||!date(birth)){
+  $('profile-feedback').textContent='Введите имя и действительную дату рождения.';
+  (!name?$('profile-name'):$('profile-date')).focus();return;
+ }
+ if(!editing&&state.records.length>=100){$('profile-feedback').textContent='Можно сохранить до 100 профилей.';return}
+ const id=editing||((globalThis.crypto?.randomUUID?.())||Date.now().toString(36)+Math.random().toString(36).slice(2));
+ const entry={id,name,birth};
+ const records=editing?state.records.map(x=>x.id===id?entry:x):[...state.records,entry];
+ if(!persist({records,active:id}))return;
+ $('profile-editor').hidden=true;editing=null;useCurrent();$('profile-feedback').textContent='Профиль сохранён в этом браузере.';
+});
 function reset(){ $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid');$('calendar-date').removeAttribute('aria-invalid'); }
-function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';const cal=m==='calendar';$('first-label').hidden=cal;$('first').disabled=cal;$('first').required=!cal;$('calendar-label').hidden=!cal;$('calendar-date').disabled=!cal;$('calendar-note').hidden=!cal;}
+function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';const cal=m==='calendar';$('first-label').hidden=cal;$('first').disabled=cal;$('first').required=!cal;$('calendar-label').hidden=!cal;$('calendar-date').disabled=!cal;$('calendar-note').hidden=!cal;syncPair();}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
 function show(index){
@@ -93,11 +186,18 @@ function show(index){
  el.append(node('h3',labelList[index]+' · '+label),node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
  for(const b of $('result').querySelectorAll('[data-position]'))b.setAttribute('aria-pressed',String(Number(b.dataset.position)===index));
 }
-[$('first'),$('second')].forEach(input=>{input.max=today();input.addEventListener('input',reset)});$('calendar-date').value=today();$('calendar-date').addEventListener('input',reset);
+[$('first'),$('second')].forEach(input=>{input.max=today();input.addEventListener('input',reset)});
+$('calendar-date').value=today();$('calendar-date').addEventListener('input',reset);
+$('first').addEventListener('input',()=>{
+ if(state.active&&findProfile(state.active)?.birth!==$('first').value){
+  if(persist({...state,active:''}))renderProfiles();
+ }
+});
+useCurrent();
 function invalid(input,message){$('error').textContent=message;$('error').hidden=false;input.setAttribute('aria-invalid','true');input.focus()}
 $('calc').addEventListener('submit',e=>{
  e.preventDefault();reset();
- const t=today(),a=date($('first').value,t),b=date($('second').value,t);
+ const t=today(),a=date($('first').value,t),b=date(findProfile($('pair-profile').value)?.birth||$('second').value,t);
  let picked=t, extraPoints=[];
  if(mode==='calendar'){
   picked=$('calendar-date').value;
