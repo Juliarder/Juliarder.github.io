@@ -38,19 +38,22 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .reading-keywords{font-size:.875rem;color:var(--muted);margin:0 0 .25rem}.reading-block{border-top:1px solid var(--line);padding:.8rem 0 0}
 .reading-block summary{min-height:44px;font-size:1.04rem;line-height:1.3}
 .reading-block p{margin:0 0 .65rem}
+
+.calendar-type{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:0 0 .35rem;font-weight:600;color:var(--ink)}.calendar-type input{margin:0;width:1.15rem;min-height:unset;height:1.15rem;accent-color:var(--accent)}
+.pair-summary{padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;background:white}.pair-summary p{margin:.4rem 0 0}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><span class="studio">Codora Studio</span></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
 <section class="card" aria-labelledby="calc-title"><nav aria-label="Вид расчёта">
 <button class="nav" type="button" data-mode="personal" aria-pressed="true">Матрица</button><button class="nav" type="button" data-mode="pair" aria-pressed="false">Пара</button><button class="nav" type="button" data-mode="daily" aria-pressed="false">Сегодня</button><button class="nav" type="button" data-mode="calendar" aria-pressed="false">Календарь</button></nav>
 <h2 id="calc-title">Личная матрица</h2><p id="calc-note" class="small">Введите дату рождения, чтобы увидеть пять основных позиций.</p>
-<form id="calc" novalidate><div class="fields">
+<form id="calc" novalidate><label class="calendar-type" id="calendar-type" hidden><input type="checkbox" id="general-date">Общий расчёт без даты рождения</label><div class="fields">
 <label id="first-label">Ваша дата рождения<input id="first" type="date" min="1900-01-01" required></label>
 <label id="calendar-label" hidden>Дата для расчёта<input id="calendar-date" type="date" min="1900-01-01" max="2099-12-31" disabled></label>
 <label id="pair-choice" hidden>Второй человек<select id="pair-profile" disabled><option value="">Ввести дату вручную</option></select></label>
 <label id="second-label" hidden>Дата рождения партнёра<input id="second" type="date" min="1900-01-01" disabled></label></div>
 <p id="error" class="error" role="alert" hidden></p>
-<button class="primary" type="submit">Рассчитать</button><p class="small">Даты обрабатываются в браузере. Мы не отправляем их на сервер.</p><p id="calendar-note" class="small" hidden>Здесь показана общая энергия дня, не персональный Premium-календарь.</p></form>
+<button class="primary" type="submit">Рассчитать</button><p class="small">Даты обрабатываются в браузере. Мы не отправляем их на сервер.</p><p id="calendar-note" class="small" hidden>В общем режиме дата рождения не используется. Для персонального расчёта снимите отметку.</p></form>
 <details class="profiles" id="profiles"><summary>Мои профили</summary>
 <p class="small">Имена и даты сохраняются в этом браузере, без аккаунта и синхронизации с Android.</p>
 <div class="profile-controls"><label>Сохранённый профиль<select id="saved-profile"><option value="">Ввести дату вручную</option></select></label><button type="button" class="secondary" id="new-profile">Новый профиль</button></div>
@@ -70,6 +73,7 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari, нажмите «Поделиться», затем «На экран Домой» и «Добавить».</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
 </main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
 <script src="matrix-readings-v1.js"></script>
+<script src="free-readings-v1.js"></script>
 <script>
 'use strict';
 
@@ -101,11 +105,11 @@ function extra([a,b,c,p,e]){
 
 const catalog=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('W1si0JzQsNCzIiwi0JjQvdC40YbQuNCw0YLQuNCy0LAg0Lgg0YHQsNC80L7RgdGC0L7Rj9GC0LXQu9GM0L3QvtGB0YLRjCIsItCS0YvQsdC10YDQuNGC0LUg0L7QtNC90L4g0L3QtdCx0L7Qu9GM0YjQvtC1INC00LXQu9C+INC4INC00L7QstC10LTQuNGC0LUg0LXQs9C+INC00L4g0YDQtdC30YPQu9GM0YLQsNGC0LAuIiwi0J7QsdGB0YPQtNC40YLQtSwg0LPQtNC1INC60LDQttC00L7QvNGDINC90YPQttC90LAg0YHQstC+0LHQvtC00LAg0LTQtdC50YHRgtCy0LjQuS4iXSxbItCW0YDQuNGG0LAiLCLQktC90LjQvNCw0YLQtdC70YzQvdC+0YHRgtGMINC4INCy0L3Rg9GC0YDQtdC90L3QuNC5INC00LjQsNC70L7QsyIsItCe0YLQtNC10LvQuNGC0LUg0YTQsNC60YLRiyDQvtGCINC/0YDQtdC00L/QvtC70L7QttC10L3QuNC5INCyINGB0LLQvtC40YUg0L3QsNCx0LvRjtC00LXQvdC40Y/RhS4iLCLQl9Cw0LTQsNC50YLQtSDQv9GA0Y/QvNC+0Lkg0LLQvtC/0YDQvtGBINCy0LzQtdGB0YLQviDQv9C+0L/Ri9GC0LrQuCDRg9Cz0LDQtNCw0YLRjCDQvNGL0YHQu9C4INC/0LDRgNGC0L3RkdGA0LAuIl0sWyLQmNC80L/QtdGA0LDRgtGA0LjRhtCwIiwi0KHQvtC30LjQtNCw0L3QuNC1INC4INC30LDQsdC+0YLQsCIsItCS0YvQtNC10LvQuNGC0LUg0LLRgNC10LzRjyDQtNC70Y8g0YHQvtCx0YHRgtCy0LXQvdC90L7Qs9C+INGC0LLQvtGA0YfQtdGB0LrQvtCz0L4g0LfQsNC90Y/RgtC40Y8uIiwi0KDQsNGB0YHQutCw0LbQuNGC0LUsINC60LDQutCw0Y8g0LfQsNCx0L7RgtCwINC90YPQttC90LAg0LrQsNC20LTQvtC80YMuIl0sWyLQmNC80L/QtdGA0LDRgtC+0YAiLCLQodGC0YDRg9C60YLRg9GA0LAg0Lgg0L7RgtCy0LXRgtGB0YLQstC10L3QvdC+0YHRgtGMIiwi0J7Qv9GA0LXQtNC10LvQuNGC0LUg0LPRgNCw0L3QuNGG0Ysg0YHQstC+0LXQuSDQvtGC0LLQtdGC0YHRgtCy0LXQvdC90L7RgdGC0LguIiwi0JTQvtCz0L7QstC+0YDQuNGC0LXRgdGMINC+INCx0YvRgtC+0LLRi9GFINC+0LHRj9C30LDQvdC90L7RgdGC0Y/RhSDQsdC10Lcg0L/RgNC40LrQsNC30L7Qsi4iXSxbItCY0LXRgNC+0YTQsNC90YIiLCLQntCx0YPRh9C10L3QuNC1INC4INGG0LXQvdC90L7RgdGC0LgiLCLQodGA0LDQstC90LjRgtC1INC/0YDQuNCy0YvRh9C90L7QtSDQv9GA0LDQstC40LvQviDRgSDQsNC70YzRgtC10YDQvdCw0YLQuNCy0L3Ri9C8INC/0L7QtNGF0L7QtNC+0LwuIiwi0J7QsdGB0YPQtNC40YLQtSDQvtCx0YnQuNC1INGG0LXQvdC90L7RgdGC0Lgg0Lgg0LTQvtC/0YPRgdGC0LjQvNGL0LUg0YDQsNC30LvQuNGH0LjRjy4iXSxbItCS0LvRjtCx0LvRkdC90L3Ri9C1Iiwi0JLRi9Cx0L7RgCDQuCDQsdC70LjQt9C+0YHRgtGMIiwi0JfQsNC/0LjRiNC40YLQtSDRgdC+0LHRgdGC0LLQtdC90L3Ri9C1INC60YDQuNGC0LXRgNC40Lgg0LLQsNC20L3QvtCz0L4g0LLRi9Cx0L7RgNCwLiIsItCe0LfQstGD0YfRjNGC0LUg0L7QttC40LTQsNC90LjRjywg0LLQvNC10YHRgtC+INGC0L7Qs9C+INGH0YLQvtCx0Ysg0YHRh9C40YLQsNGC0Ywg0LjRhSDQvtGH0LXQstC40LTQvdGL0LzQuC4iXSxbItCa0L7Qu9C10YHQvdC40YbQsCIsItCd0LDQv9GA0LDQstC70LXQvdC40LUg0Lgg0LTQstC40LbQtdC90LjQtSIsItCg0LDQt9Cx0LXQudGC0LUg0YbQtdC70Ywg0L3QsCDRjdGC0LDQv9GLINGBINCy0YDQtdC80LXQvdC10Lwg0LTQu9GPINC+0YLQtNGL0YXQsC4iLCLQodC+0LPQu9Cw0YHRg9C50YLQtSDRgtC10LzQvyDQuCDRgdC+0LLQvNC10YHRgtC90YvQtSDQv9C70LDQvdGLLiJdLFsi0KHQv9GA0LDQstC10LTQu9C40LLQvtGB0YLRjCIsItCg0LDQstC90L7QstC10YHQuNC1INC4INC00L7Qs9C+0LLQvtGA0ZHQvdC90L7RgdGC0LgiLCLQodGA0LDQstC90LjRgtC1INGB0LLQvtC4INGC0YDQtdCx0L7QstCw0L3QuNGPINC6INGB0LXQsdC1INC4INC+0LrRgNGD0LbQsNGO0YnQuNC8LiIsItCe0LHRgdGD0LTQuNGC0LUsINGH0YLQviDQutCw0LbQtNGL0Lkg0YHRh9C40YLQsNC10YIg0YHQv9GA0LDQstC10LTQu9C40LLRi9C8INCy0LrQu9Cw0LTQvtC8LiJdLFsi0J7RgtGI0LXQu9GM0L3QuNC6Iiwi0JPQu9GD0LHQuNC90LAg0Lgg0LjRgdGB0LvQtdC00L7QstCw0L3QuNC1Iiwi0J3QsNC50LTQuNGC0LUg0LLRgNC10LzRjyDQtNC70Y8g0YDQsNC30LzRi9GI0LvQtdC90LjRjyDQuCDRh9C10LvQvtCy0LXQutCwINC00LvRjyDQvtCx0YHRg9C20LTQtdC90LjRjy4iLCLQlNC+0LPQvtCy0L7RgNC40YLQtdGB0Ywg0L4g0LvQuNGH0L3QvtC8INC/0YDQvtGB0YLRgNCw0L3RgdGC0LLQtSDQuCDQstGA0LXQvNC10L3QuCDQstC00LLQvtGR0LwuIl0sWyLQmtC+0LvQtdGB0L4g0KTQvtGA0YLRg9C90YsiLCLQmNC30LzQtdC90LXQvdC40Y8g0Lgg0LPQuNCx0LrQvtGB0YLRjCIsItCg0LDQt9C00LXQu9C40YLQtSDQvtCx0YHRgtC+0Y/RgtC10LvRjNGB0YLQstCwINC90LAg0LfQsNCy0LjRgdGP0YnQuNC1INC4INC90LUg0LfQsNCy0LjRgdGP0YnQuNC1INC+0YIg0LLQsNGBLiIsItCe0LHRgdGD0LTQuNGC0LUsINGH0YLQviDQv9C+0LzQvtCz0LDQtdGCINC/0LDRgNC1INCy0L4g0LLRgNC10LzRjyDQv9C10YDQtdC80LXQvS4iXSxbItCh0LjQu9CwIiwi0K3QvdC10YDQs9C40Y8g0Lgg0LLRi9C00LXRgNC20LrQsCIsItCf0L7Qv9GA0L7QsdGD0LnRgtC1INGA0LXQs9GD0LvRj9GA0L3QvtGB0YLRjCDQstC80LXRgdGC0L4g0L/QtdGA0LXQs9GA0YPQt9C60LguIiwi0JPQvtCy0L7RgNC40YLQtSDQviDRgNCw0LfQtNGA0LDQttC10L3QuNC4INGB0L/QvtC60L7QudC90L4sINC00L4g0L3QsNC60L7Qv9C70LXQvdC40Y8g0LrQvtC90YTQu9C40LrRgtCwLiJdLFsi0J/QvtCy0LXRiNC10L3QvdGL0LkiLCLQndC+0LLRi9C5INCy0LfQs9C70Y/QtCDQuCDQv9Cw0YPQt9CwIiwi0J/QvtGB0LzQvtGC0YDQuNGC0LUg0L3QsCDRgdC70L7QttC90L7RgdGC0Ywg0YEg0L/QvtC30LjRhtC40Lgg0YHRgtC+0YDQvtC90L3QtdCz0L4g0L3QsNCx0LvRjtC00LDRgtC10LvRjy4iLCLQn9GA0L7QstC10YDRjNGC0LUsINC80L7QttC10YIg0LvQuCDQutCw0LbQtNGL0Lkg0YHQstC+0LHQvtC00L3QviDRgdC60LDQt9Cw0YLRjCDCq9C90LXRgsK7LiJdLFsi0KLRgNCw0L3RgdGE0L7RgNC80LDRhtC40Y8iLCLQl9Cw0LLQtdGA0YjQtdC90LjQtSDQuCDQvtCx0L3QvtCy0LvQtdC90LjQtSIsItCS0YvQsdC10YDQuNGC0LUg0L/RgNC40LLRi9GH0LrRgywg0LrQvtGC0L7RgNGD0Y4g0LPQvtGC0L7QstGLINC/0L7RgdGC0LXQv9C10L3QvdC+INC40LfQvNC10L3QuNGC0YwuIiwi0J7QsdGB0YPQtNC40YLQtSwg0LrQsNC60LjQtSDQtNC+0LPQvtCy0L7RgNGR0L3QvdC+0YHRgtC4INC/0L7RgNCwINC/0LXRgNC10YHQvNC+0YLRgNC10YLRjC4iXSxbItCj0LzQtdGA0LXQvdC90L7RgdGC0YwiLCLQoNC40YLQvCDQuCDRgdC+0LPQu9Cw0YHQvtCy0LDQvdC40LUiLCLQndCw0LnQtNC40YLQtSDQvdC10LHQvtC70YzRiNC+0Lkg0YjQsNCzINC80LXQttC00YMg0LrRgNCw0LnQvdC+0YHRgtGP0LzQuC4iLCLQn9C+0LTQsdC10YDQuNGC0LUg0YPQtNC+0LHQvdGL0Lkg0L7QsdC+0LjQvCDRgdC/0L7RgdC+0LEg0L7QsdGB0YPQttC00LXQvdC40Y8g0YDQsNC30L3QvtCz0LvQsNGB0LjQuS4iXSxbItCU0YzRj9Cy0L7QuyIsItCW0LXQu9Cw0L3QuNGPINC4INC/0YDQuNCy0Y/Qt9Cw0L3QvdC+0YHRgtC4Iiwi0J3QsNC30L7QstC40YLQtSDQv9C+0YLRgNC10LHQvdC+0YHRgtGMLCDRgdGC0L7Rj9GJ0YPRjiDQt9CwINGB0LjQu9GM0L3Ri9C8INC20LXQu9Cw0L3QuNC10LwuIiwi0J7QsdGB0YPQtNC40YLQtSDRgNC10LLQvdC+0YHRgtGMINC4INCz0YDQsNC90LjRhtGLINCx0LXQtyDQvtCx0LLQuNC90LXQvdC40LkuIl0sWyLQkdCw0YjQvdGPIiwi0J/RgNC+0LLQtdGA0LrQsCDQvtC/0L7RgCDQuCDQv9C10YDQtdGB0LzQvtGC0YAiLCLQn9GA0L7QstC10YDRjNGC0LUg0L7QtNC40L0g0L/RgNC40LLRi9GH0L3Ri9C5INCy0YvQstC+0LQg0L3QsCDRhNCw0LrRgtCw0YUuIiwi0J7QsdGB0YPQttC00LDQudGC0LUg0LrQvtC90LrRgNC10YLQvdGL0Lkg0L/QvtGB0YLRg9C/0L7Quiwg0LAg0L3QtSDQu9C40YfQvdC+0YHRgtGMINC/0LDRgNGC0L3RkdGA0LAuIl0sWyLQl9Cy0LXQt9C00LAiLCLQktC00L7RhdC90L7QstC10L3QuNC1INC4INC+0YLQutGA0YvRgtC+0YHRgtGMIiwi0KHQtNC10LvQsNC50YLQtSDQvNCw0LvQtdC90YzQutC40Lkg0YjQsNCzINC6INC30L3QsNGH0LjQvNC+0Lkg0LjQtNC10LUuIiwi0J/QvtC00LXQu9C40YLQtdGB0Ywg0L3QsNC00LXQttC00LDQvNC4INC4INGD0LfQvdCw0LnRgtC1LCDQutCw0LrQsNGPINC/0L7QtNC00LXRgNC20LrQsCDRg9C80LXRgdGC0L3QsC4iXSxbItCb0YPQvdCwIiwi0KfRg9Cy0YHRgtCy0LjRgtC10LvRjNC90L7RgdGC0Ywg0Lgg0LLQvtC+0LHRgNCw0LbQtdC90LjQtSIsItCX0LDQv9C40YjQuNGC0LUsINGH0YLQviDQuNC30LLQtdGB0YLQvdC+INGC0L7Rh9C90L4sINCwINGH0YLQviDQv9C+0LrQsCDQv9GA0LXQtNC/0L7Qu9Cw0LPQsNC10YLRgdGPLiIsItCj0YLQvtGH0L3QuNGC0LUg0YHQvNGL0YHQuyDRgdC70L7Qsiwg0L/RgNC10LbQtNC1INGH0LXQvCDQtNC10LvQsNGC0Ywg0LLRi9Cy0L7QtNGLLiJdLFsi0KHQvtC70L3RhtC1Iiwi0J7RgtC60YDRi9GC0L7RgdGC0Ywg0Lgg0YDQsNC00L7RgdGC0YwiLCLQntGC0LzQtdGC0YzRgtC1INGB0LLQvtC5INC/0YDQvtCz0YDQtdGB0YEg0LHQtdC3INGB0YDQsNCy0L3QtdC90LjRjyDRgSDQtNGA0YPQs9C40LzQuC4iLCLQndCw0LnQtNC40YLQtSDQv9GA0L7RgdGC0L7QtSDQt9Cw0L3Rj9GC0LjQtSwg0LrQvtGC0L7RgNC+0LUg0YDQsNC00YPQtdGCINC+0LHQvtC40YUuIl0sWyLQodGD0LQiLCLQn9C10YDQtdC+0YHQvNGL0YHQu9C10L3QuNC1INC4INGB0LLRj9C30Ywg0YEg0L/RgNC+0YjQu9GL0LwiLCLQntGC0LTQtdC70LjRgtC1INGB0LLQvtC4INGG0LXQu9C4INC+0YIg0YHQtdC80LXQudC90YvRhSDRg9GB0YLQsNC90L7QstC+0LouIiwi0J7QsdGB0YPQtNC40YLQtSDQstC70LjRj9C90LjQtSDRgdC10LzQtdC50L3Ri9GFINC/0YDQuNCy0YvRh9C10Log0L3QsCDQstCw0YjRgyDQv9Cw0YDRgy4iXSxbItCc0LjRgCIsItCm0LXQu9C+0YHRgtC90L7RgdGC0Ywg0Lgg0LfQsNCy0LXRgNGI0LXQvdC40LUiLCLQl9Cw0LLQtdGA0YjQuNGC0LUg0L7QtNC40L0g0Y3RgtCw0L8g0Lgg0L3QsNC30L7QstC40YLQtSDQv9C+0LvRg9GH0LXQvdC90YvQuSDQvtC/0YvRgi4iLCLQodC+0LPQu9Cw0YHRg9C50YLQtSDQvtCx0YnRg9GOINGG0LXQu9GMLCDRgdC+0YXRgNCw0L3Rj9GPINC40L3RgtC10YDQtdGB0Ysg0LrQsNC20LTQvtCz0L4uIl0sWyLQqNGD0YIiLCLQm9GO0LHQvtC/0YvRgtGB0YLQstC+INC4INC90LDRh9Cw0LvQviIsItCf0L7Qv9GA0L7QsdGD0LnRgtC1INC90L7QstC+0LUg0LIg0L3QtdCx0L7Qu9GM0YjQvtC8INC4INC+0LHRgNCw0YLQuNC80L7QvCDRhNC+0YDQvNCw0YLQtS4iLCLQntGB0YLQsNCy0YzRgtC1INC80LXRgdGC0L4g0YHQv9C+0L3RgtCw0L3QvdC+0YHRgtC4LCDRgdC+0YXRgNCw0L3Rj9GPINC00L7Qs9C+0LLQvtGA0ZHQvdC90L7RgdGC0LguIl1d'),c=>c.charCodeAt(0))));
 const $=id=>document.getElementById(id);
-const titles={personal:['Личная матрица','Введите дату рождения, чтобы увидеть пять основных позиций.'],pair:['Совместимость пары','Укажите две даты, чтобы увидеть общую тему и другие позиции пары.'],daily:['Энергия дня','Введите дату рождения, чтобы получить расчёт на сегодня по местному времени.'],calendar:['Общая энергия даты','Выберите любую дату. Дата рождения для этого расчёта не нужна.']};
-const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Опыт','Общий путь','Главная тема'],daily:['Энергия дня'],calendar:['Общая энергия даты']};
+const titles={personal:['Личная матрица','Введите дату рождения, чтобы увидеть пять основных позиций.'],pair:['Совместимость пары','Укажите две даты, чтобы увидеть общую тему и другие позиции пары.'],daily:['Энергия дня','Введите дату рождения, чтобы получить расчёт на сегодня по местному времени.'],calendar:['Личный календарь','Введите дату рождения и выберите день для персонального расчёта.']};
+const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Общий опыт','Совместный вектор','Главная тема'],daily:['Энергия дня'],calendar:['Энергия выбранного дня']};
 const mapXY=[[18.6,49],[50,9.5],[81.4,49],[50,87.5],[50,49]];
 let labelList=[];
-let mode='personal', values=[], selected=0, editing=null, readingStamp=0, readingLoad=null;
+let mode='personal', values=[], selected=0, editing=null, readingStamp=0, readingLoad=null, freeLoad=null;
 const storageKey='codora.destiny22.profiles.v1';
 function readProfiles(){
  try{
@@ -181,20 +185,52 @@ $('profile-editor').addEventListener('submit',e=>{
  $('profile-editor').hidden=true;editing=null;useCurrent();$('profile-feedback').textContent='Профиль сохранён в этом браузере.';
 });
 function reset(){ readingStamp++; $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid');$('calendar-date').removeAttribute('aria-invalid'); }
-function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';const cal=m==='calendar';$('first-label').hidden=cal;$('first').disabled=cal;$('first').required=!cal;$('calendar-label').hidden=!cal;$('calendar-date').disabled=!cal;$('calendar-note').hidden=!cal;syncPair();}
+function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';syncCalendar();syncPair();}
+function syncCalendar(){
+ const cal=mode==='calendar',generic=cal&&$('general-date').checked;
+ $('first-label').hidden=generic;$('first').disabled=generic;$('first').required=!generic;
+ $('calendar-type').hidden=!cal;$('calendar-label').hidden=!cal;$('calendar-date').disabled=!cal;$('calendar-note').hidden=!generic;
+ if(cal){$('calc-title').textContent=generic?'Общая энергия даты':titles.calendar[0];$('calc-note').textContent=generic?'Выберите дату. Дата рождения не нужна.':titles.calendar[1]}
+}
+$('general-date').addEventListener('change',()=>{reset();syncCalendar()});
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function parseCompressed(data){
+ if(!data||typeof DecompressionStream!=='function')throw new Error('Catalog unavailable');
+ const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+function freeReadings(){
+ if(!freeLoad)freeLoad=Promise.resolve().then(()=>parseCompressed(window.destiny22FreeReadingsGzip)).then(x=>{
+  if(!['daily','calendar','pair','summary'].every(k=>Array.isArray(x[k])&&x[k].length===22)||
+     x.pair.some(entry=>entry[2].length!==3))throw new Error('Unexpected public catalog');
+  return x;
+ });
+ return freeLoad;
+}
 function exactReadings(){
  if(!readingLoad)readingLoad=Promise.resolve().then(()=>{
-  const data=window.destiny22MatrixReadingsGzip;
-  if(!data||typeof DecompressionStream!=='function')throw new Error('Matrix catalog unavailable');
-  const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
-  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  return parseCompressed(window.destiny22MatrixReadingsGzip);
  }).then(data=>{
   if(!Array.isArray(data)||data.length!==5||data.some(x=>x.length!==22))throw new Error('Unexpected catalog');
   return data;
  });
  return readingLoad;
+}
+function appendReading(root,title,n,entry,summary){
+ const [name,keywords,blocks]=entry;
+ root.textContent='';
+ root.append(node('h3',title+' · '+n+' «'+name+'»'));
+ const key=node('p',keywords);key.className='reading-keywords';root.append(key);
+ if(summary){
+  const card=node('div','');card.className='pair-summary';
+  card.append(node('strong','Совместимость коротко: '+summary[0]),node('p',summary[1]),node('p','Вопрос для пары: '+summary[2]));root.append(card);
+ }
+ blocks.forEach(([heading,paragraphs],i)=>{
+  const part=node('details','');part.className='reading-block';part.open=i===0;
+  part.append(node('summary',heading),...paragraphs.map(text=>node('p',text)));
+  root.append(part);
+ });
 }
 function show(index){
  selected=index;
@@ -207,18 +243,22 @@ function show(index){
   const n=values[index];
   exactReadings().then(catalog=>{
    if(stamp!==readingStamp)return;
-   const [exactName,keywords,blocks]=catalog[index][n-1];
-   el.textContent='';
-   el.append(node('h3',labelList[index]+' · '+n+' «'+exactName+'»'));
-   const key=node('p',keywords);key.className='reading-keywords';el.append(key);
-   blocks.forEach(([heading,paragraphs],i)=>{
-    const part=node('details','');part.className='reading-block';part.open=i===0;
-    part.append(node('summary',heading),...paragraphs.map(text=>node('p',text)));
-    el.append(part);
-   });
+   appendReading(el,labelList[index],n,catalog[index][n-1]);
   }).catch(()=>{
    if(stamp!==readingStamp)return;
    const note=node('p','Полная трактовка не загрузилась. Краткое описание показано выше.');note.className='small';el.append(note);
+  });
+ }else if(mode==='daily'||mode==='pair'||(mode==='calendar'&&!$('general-date').checked)){
+  const section=mode,n=values[index],title=labelList[index];
+  freeReadings().then(catalog=>{
+   if(stamp!==readingStamp)return;
+   appendReading(el,title,n,catalog[section][n-1],section==='pair'&&index===4?catalog.summary[n-1]:null);
+   if(section==='pair'){
+    const note=node('p','Показана бесплатная часть. Углублённый разбор в веб-версии пока недоступен.');note.className='small';el.append(note);
+   }
+  }).catch(()=>{
+   if(stamp!==readingStamp)return;
+   const note=node('p','Подробности не загрузились. Краткое описание показано выше.');note.className='small';el.append(note);
   });
  }
  for(const b of $('result').querySelectorAll('[data-position]'))b.setAttribute('aria-pressed',String(Number(b.dataset.position)===index));
@@ -240,7 +280,9 @@ $('calc').addEventListener('submit',e=>{
   picked=$('calendar-date').value;
   const day=date(picked,'2099-12-31');
   if(!day)return invalid($('calendar-date'),'Выберите действительную дату с 1900 по 2099 год.');
-  values=[calendar(day)];
+  const generic=$('general-date').checked;
+  if(!generic&&!a)return invalid($('first'),'Укажите дату рождения для персонального календаря.');
+  values=[generic?calendar(day):daily(personal(a),day)];
  }else{
   if(!a)return invalid($('first'),'Укажите действительную дату рождения, не позже сегодняшнего дня.');
   if(mode==='pair'&&!b)return invalid($('second'),'Укажите действительную дату рождения второго человека.');
@@ -249,9 +291,9 @@ $('calc').addEventListener('submit',e=>{
   if(mode==='personal')extraPoints=extra(one);
  }
  const headline=values.length-1, energy=values[headline];
- labelList=[...names[mode],...extraPoints.map(x=>x[0])];
+ labelList=mode==='calendar'&&$('general-date').checked?['Общая энергия даты']:[...names[mode],...extraPoints.map(x=>x[0])];
  values=[...values,...extraPoints.map(x=>x[1])];
- $('result-title').textContent=titles[mode][0]+': '+catalog[energy-1][0];
+ $('result-title').textContent=(mode==='calendar'&&$('general-date').checked?'Общая энергия даты':titles[mode][0])+': '+catalog[energy-1][0];
  $('summary').textContent=(mode==='daily'||mode==='calendar')?'Расчёт на '+picked.split('-').reverse().join('.'):'Нажмите на позицию, чтобы прочитать её трактовку.';
  $('number').textContent=energy;
  const box=$('positions'),map=$('map'),topics=$('topic-points');
