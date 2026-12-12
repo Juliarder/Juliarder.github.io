@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
@@ -34,6 +34,10 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .profile-edit .primary{margin:.65rem 0 0}.profile-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-top:.54rem}
 .profile-controls label{flex:1 1 13rem}.profile-controls button{flex:0 1 auto}
 #pair-choice{grid-column:1/-1}
+
+.reading-keywords{font-size:.875rem;color:var(--muted);margin:0 0 .25rem}.reading-block{border-top:1px solid var(--line);padding:.8rem 0 0}
+.reading-block summary{min-height:44px;font-size:1.04rem;line-height:1.3}
+.reading-block p{margin:0 0 .65rem}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><span class="studio">Codora Studio</span></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
@@ -61,10 +65,11 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <section id="result" class="card" aria-labelledby="result-title" hidden>
 <div class="result-head"><div><h2 id="result-title" tabindex="-1"></h2><p id="summary" class="small"></p></div><div id="number" class="number" aria-hidden="true"></div></div>
 <div id="map-panel" hidden><div id="map" class="matrix-map" role="group" aria-label="Карта пяти основных позиций"><svg viewBox="0 0 360 328" preserveAspectRatio="none" aria-hidden="true"><path d="M180 31 293 161 180 287 67 161Z M180 31V287 M67 161H293" stroke="#a9bbee" stroke-width="2" fill="none"/></svg></div><p class="small map-hint">Нажмите на число, чтобы прочитать трактовку под картой.</p></div><div class="positions" id="positions" aria-label="Позиции матрицы"></div>
-<div class="insight" id="insight" aria-live="polite" tabindex="-1"></div><div id="topics" class="topic-block" hidden><details><summary>Показать дополнительные точки</summary><p class="small">Род, деньги, отношения, профессия и самореализация. Здесь доступны краткие трактовки, не полные разборы.</p><div id="topic-points" class="positions"></div></details></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
+<div class="insight" id="insight" tabindex="-1"></div><div id="topics" class="topic-block" hidden><details><summary>Показать дополнительные точки</summary><p class="small">Род, деньги, отношения, профессия и самореализация. Здесь доступны краткие трактовки, не полные разборы.</p><div id="topic-points" class="positions"></div></details></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
 </section>
 <aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari, нажмите «Поделиться», затем «На экран Домой» и «Добавить».</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
 </main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
+<script src="matrix-readings-v1.js"></script>
 <script>
 'use strict';
 
@@ -100,7 +105,7 @@ const titles={personal:['Личная матрица','Введите дату �
 const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Опыт','Общий путь','Главная тема'],daily:['Энергия дня'],calendar:['Общая энергия даты']};
 const mapXY=[[18.6,49],[50,9.5],[81.4,49],[50,87.5],[50,49]];
 let labelList=[];
-let mode='personal', values=[], selected=0, editing=null;
+let mode='personal', values=[], selected=0, editing=null, readingStamp=0, readingLoad=null;
 const storageKey='codora.destiny22.profiles.v1';
 function readProfiles(){
  try{
@@ -175,15 +180,47 @@ $('profile-editor').addEventListener('submit',e=>{
  if(!persist({records,active:id}))return;
  $('profile-editor').hidden=true;editing=null;useCurrent();$('profile-feedback').textContent='Профиль сохранён в этом браузере.';
 });
-function reset(){ $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid');$('calendar-date').removeAttribute('aria-invalid'); }
+function reset(){ readingStamp++; $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid');$('calendar-date').removeAttribute('aria-invalid'); }
 function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';const cal=m==='calendar';$('first-label').hidden=cal;$('first').disabled=cal;$('first').required=!cal;$('calendar-label').hidden=!cal;$('calendar-date').disabled=!cal;$('calendar-note').hidden=!cal;syncPair();}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function exactReadings(){
+ if(!readingLoad)readingLoad=Promise.resolve().then(()=>{
+  const data=window.destiny22MatrixReadingsGzip;
+  if(!data||typeof DecompressionStream!=='function')throw new Error('Matrix catalog unavailable');
+  const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ }).then(data=>{
+  if(!Array.isArray(data)||data.length!==5||data.some(x=>x.length!==22))throw new Error('Unexpected catalog');
+  return data;
+ });
+ return readingLoad;
+}
 function show(index){
  selected=index;
+ const stamp=++readingStamp;
  const [label,theme,practice,relation]=catalog[values[index]-1];
  const el=$('insight');el.textContent='';
+
  el.append(node('h3',labelList[index]+' · '+label),node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
+ if(mode==='personal'&&index<5){
+  const n=values[index];
+  exactReadings().then(catalog=>{
+   if(stamp!==readingStamp)return;
+   const [exactName,keywords,blocks]=catalog[index][n-1];
+   el.textContent='';
+   el.append(node('h3',labelList[index]+' · '+n+' «'+exactName+'»'));
+   const key=node('p',keywords);key.className='reading-keywords';el.append(key);
+   blocks.forEach(([heading,paragraphs],i)=>{
+    const part=node('details','');part.className='reading-block';part.open=i===0;
+    part.append(node('summary',heading),...paragraphs.map(text=>node('p',text)));
+    el.append(part);
+   });
+  }).catch(()=>{
+   if(stamp!==readingStamp)return;
+   const note=node('p','Полная трактовка не загрузилась. Краткое описание показано выше.');note.className='small';el.append(note);
+  });
+ }
  for(const b of $('result').querySelectorAll('[data-position]'))b.setAttribute('aria-pressed',String(Number(b.dataset.position)===index));
 }
 [$('first'),$('second')].forEach(input=>{input.max=today();input.addEventListener('input',reset)});
