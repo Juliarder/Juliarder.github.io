@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
+<title>Destiny 22 · Матрица судьбы онлайн</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--paper:#fff;--ink:#172344;--muted:#4e5e80;--line:#dce4f6;--accent:#3159c5;--brand:#4571e5;--light:#eff4ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg)}a{color:var(--accent);text-underline-offset:.2em}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #244fc2;outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:#fff}.bar,main,footer{width:min(100% - 2rem,950px);margin:auto}.bar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}.identity{display:flex;align-items:center;gap:12px;font-weight:750}.mark{width:39px;height:39px;border-radius:12px;background:var(--brand);color:white;display:grid;place-items:center;font-size:.95rem;letter-spacing:-.05em}
+.studio{color:var(--muted);font-size:.875rem;letter-spacing:.02em}.hero{padding:clamp(2rem,7vw,5rem) 0 1.7rem;max-width:680px}.tag{display:inline-block;font-size:.88rem;color:#3159c5;font-weight:700;margin-bottom:.6rem}h1{font-size:clamp(2.4rem,8vw,5.25rem);letter-spacing:-.075em;line-height:.96;margin:0 0 1rem}h2,h3,p{margin:0}h2{font-size:1.55rem;letter-spacing:-.034em}h3{font-size:1.05rem}p+p{margin-top:.65rem}.sub{color:var(--muted);font-size:1.08rem;max-width:37rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(1rem,3.8vw,2rem);box-shadow:0 9px 35px #244fc20a;margin-bottom:1rem}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--light);margin-bottom:1.35rem}
+.nav{min-height:46px;border:0;border-radius:11px;color:var(--muted);background:transparent;font-weight:700;padding:.2rem}.nav[aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 2px 6px #244fc219}
+form{margin-top:1rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}label{min-width:0;font-weight:650}input{display:block;width:100%;min-width:0;min-height:48px;margin-top:.34rem;color:var(--ink);background:#fbfcff;border:1px solid #bbc9e7;border-radius:12px;padding:.55rem .65rem}
+.primary,.secondary{min-height:46px;border-radius:12px;padding:.55rem 1rem;font-weight:700}.primary{background:var(--accent);color:white;border:1px solid var(--accent);margin-top:1rem}.primary:hover{background:#244fc2}.secondary{background:white;border:1px solid #b8c9ef;color:var(--accent)}
+.small{font-size:.88rem;color:var(--muted);margin-top:.65rem}.error{color:#982435;font-weight:650;margin-top:.55rem}
+.result-head{display:flex;align-items:start;gap:1rem;justify-content:space-between}.number{border-radius:16px;background:var(--light);color:var(--accent);font-weight:780;min-width:60px;height:60px;display:grid;place-items:center;font-size:1.8rem;flex-shrink:0}.positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.5rem;margin-top:1rem}
+.point{min-height:64px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem .65rem;color:var(--ink);display:flex;align-items:center;gap:.45rem}.point strong{min-width:1.4rem;color:var(--accent);font-size:1.12rem}.point[aria-pressed=true]{border-color:#6889e4;background:var(--light)}.insight{margin-top:1rem;padding:1rem;border-radius:14px;background:#f7f9ff;display:grid;gap:.55rem}.share{margin-top:1rem}
+aside{padding:1rem 0 1.4rem;color:var(--muted)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ink)}summary:before{content:'+';display:inline-block;width:1.3rem;color:var(--accent)}details[open] summary:before{content:'−'}footer{border-top:1px solid var(--line);padding:1rem 0 max(1.5rem,env(safe-area-inset-bottom));color:var(--muted);font-size:.88rem}
+@media(max-width:520px){.fields{grid-template-columns:1fr}.primary{width:100%}.hero{padding-top:2.2rem}.positions{grid-template-columns:1fr 1fr}.point{font-size:.88rem}.card{border-radius:18px}}
+</style></head>
+<body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><span class="studio">Codora Studio</span></div></header>
+<main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
+<section class="card" aria-labelledby="calc-title"><nav aria-label="Вид расчёта">
+<button class="nav" type="button" data-mode="personal" aria-pressed="true">Матрица</button><button class="nav" type="button" data-mode="pair" aria-pressed="false">Пара</button><button class="nav" type="button" data-mode="daily" aria-pressed="false">Сегодня</button></nav>
+<h2 id="calc-title">Личная матрица</h2><p id="calc-note" class="small">Введите дату рождения, чтобы увидеть пять основных позиций.</p>
+<form id="calc" novalidate><div class="fields">
+<label>Ваша дата рождения<input id="first" type="date" min="1900-01-01" required></label>
+<label id="second-label" hidden>Дата рождения партнёра<input id="second" type="date" min="1900-01-01" disabled></label></div>
+<p id="error" class="error" role="alert" hidden></p>
+<button class="primary" type="submit">Рассчитать</button><p class="small">Даты обрабатываются в браузере. Мы не отправляем их на сервер.</p></form>
+<noscript><p class="error">Включите JavaScript в браузере, чтобы выполнить расчёт.</p></noscript></section>
+<section id="result" class="card" aria-labelledby="result-title" hidden>
+<div class="result-head"><div><h2 id="result-title" tabindex="-1"></h2><p id="summary" class="small"></p></div><div id="number" class="number" aria-hidden="true"></div></div>
+<div class="positions" id="positions" aria-label="Позиции матрицы"></div>
+<div class="insight" id="insight" aria-live="polite"></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
+</section>
+<aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari, нажмите «Поделиться», затем «На экран Домой» и «Добавить».</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
+</main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
+<script>
+'use strict';
+
+const reduce=n=>{while(n>22)n=String(n).split('').reduce((s,c)=>s+Number(c),0);return n};
+const digits=n=>String(n).split('').reduce((s,c)=>s+Number(c),0);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
+function date(value,max=today()){
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+ if(!m||value<'1900-01-01'||value>max) return null;
+ const [y,mo,d]=m.slice(1).map(Number),last=new Date(Date.UTC(y,mo,0)).getUTCDate();
+ return mo>=1&&mo<=12&&d>=1&&d<=last?{y,mo,d}:null;
+}
+function personal({y,mo,d}){const a=reduce(d),b=mo,c=reduce(digits(y)),e=reduce(a+b+c);return[a,b,c,e,reduce(a+b+c+e)]}
+function pair(a,b){return a.map((n,i)=>reduce(n+b[i]))}
+function daily(a,{y,mo,d}){return reduce(a[4]+reduce(d+mo+reduce(digits(y))))}
+
+const catalog=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('W1si0JzQsNCzIiwi0JjQvdC40YbQuNCw0YLQuNCy0LAg0Lgg0YHQsNC80L7RgdGC0L7Rj9GC0LXQu9GM0L3QvtGB0YLRjCIsItCS0YvQsdC10YDQuNGC0LUg0L7QtNC90L4g0L3QtdCx0L7Qu9GM0YjQvtC1INC00LXQu9C+INC4INC00L7QstC10LTQuNGC0LUg0LXQs9C+INC00L4g0YDQtdC30YPQu9GM0YLQsNGC0LAuIiwi0J7QsdGB0YPQtNC40YLQtSwg0LPQtNC1INC60LDQttC00L7QvNGDINC90YPQttC90LAg0YHQstC+0LHQvtC00LAg0LTQtdC50YHRgtCy0LjQuS4iXSxbItCW0YDQuNGG0LAiLCLQktC90LjQvNCw0YLQtdC70YzQvdC+0YHRgtGMINC4INCy0L3Rg9GC0YDQtdC90L3QuNC5INC00LjQsNC70L7QsyIsItCe0YLQtNC10LvQuNGC0LUg0YTQsNC60YLRiyDQvtGCINC/0YDQtdC00L/QvtC70L7QttC10L3QuNC5INCyINGB0LLQvtC40YUg0L3QsNCx0LvRjtC00LXQvdC40Y/RhS4iLCLQl9Cw0LTQsNC50YLQtSDQv9GA0Y/QvNC+0Lkg0LLQvtC/0YDQvtGBINCy0LzQtdGB0YLQviDQv9C+0L/Ri9GC0LrQuCDRg9Cz0LDQtNCw0YLRjCDQvNGL0YHQu9C4INC/0LDRgNGC0L3RkdGA0LAuIl0sWyLQmNC80L/QtdGA0LDRgtGA0LjRhtCwIiwi0KHQvtC30LjQtNCw0L3QuNC1INC4INC30LDQsdC+0YLQsCIsItCS0YvQtNC10LvQuNGC0LUg0LLRgNC10LzRjyDQtNC70Y8g0YHQvtCx0YHRgtCy0LXQvdC90L7Qs9C+INGC0LLQvtGA0YfQtdGB0LrQvtCz0L4g0LfQsNC90Y/RgtC40Y8uIiwi0KDQsNGB0YHQutCw0LbQuNGC0LUsINC60LDQutCw0Y8g0LfQsNCx0L7RgtCwINC90YPQttC90LAg0LrQsNC20LTQvtC80YMuIl0sWyLQmNC80L/QtdGA0LDRgtC+0YAiLCLQodGC0YDRg9C60YLRg9GA0LAg0Lgg0L7RgtCy0LXRgtGB0YLQstC10L3QvdC+0YHRgtGMIiwi0J7Qv9GA0LXQtNC10LvQuNGC0LUg0LPRgNCw0L3QuNGG0Ysg0YHQstC+0LXQuSDQvtGC0LLQtdGC0YHRgtCy0LXQvdC90L7RgdGC0LguIiwi0JTQvtCz0L7QstC+0YDQuNGC0LXRgdGMINC+INCx0YvRgtC+0LLRi9GFINC+0LHRj9C30LDQvdC90L7RgdGC0Y/RhSDQsdC10Lcg0L/RgNC40LrQsNC30L7Qsi4iXSxbItCY0LXRgNC+0YTQsNC90YIiLCLQntCx0YPRh9C10L3QuNC1INC4INGG0LXQvdC90L7RgdGC0LgiLCLQodGA0LDQstC90LjRgtC1INC/0YDQuNCy0YvRh9C90L7QtSDQv9GA0LDQstC40LvQviDRgSDQsNC70YzRgtC10YDQvdCw0YLQuNCy0L3Ri9C8INC/0L7QtNGF0L7QtNC+0LwuIiwi0J7QsdGB0YPQtNC40YLQtSDQvtCx0YnQuNC1INGG0LXQvdC90L7RgdGC0Lgg0Lgg0LTQvtC/0YPRgdGC0LjQvNGL0LUg0YDQsNC30LvQuNGH0LjRjy4iXSxbItCS0LvRjtCx0LvRkdC90L3Ri9C1Iiwi0JLRi9Cx0L7RgCDQuCDQsdC70LjQt9C+0YHRgtGMIiwi0JfQsNC/0LjRiNC40YLQtSDRgdC+0LHRgdGC0LLQtdC90L3Ri9C1INC60YDQuNGC0LXRgNC40Lgg0LLQsNC20L3QvtCz0L4g0LLRi9Cx0L7RgNCwLiIsItCe0LfQstGD0YfRjNGC0LUg0L7QttC40LTQsNC90LjRjywg0LLQvNC10YHRgtC+INGC0L7Qs9C+INGH0YLQvtCx0Ysg0YHRh9C40YLQsNGC0Ywg0LjRhSDQvtGH0LXQstC40LTQvdGL0LzQuC4iXSxbItCa0L7Qu9C10YHQvdC40YbQsCIsItCd0LDQv9GA0LDQstC70LXQvdC40LUg0Lgg0LTQstC40LbQtdC90LjQtSIsItCg0LDQt9Cx0LXQudGC0LUg0YbQtdC70Ywg0L3QsCDRjdGC0LDQv9GLINGBINCy0YDQtdC80LXQvdC10Lwg0LTQu9GPINC+0YLQtNGL0YXQsC4iLCLQodC+0LPQu9Cw0YHRg9C50YLQtSDRgtC10LzQvyDQuCDRgdC+0LLQvNC10YHRgtC90YvQtSDQv9C70LDQvdGLLiJdLFsi0KHQv9GA0LDQstC10LTQu9C40LLQvtGB0YLRjCIsItCg0LDQstC90L7QstC10YHQuNC1INC4INC00L7Qs9C+0LLQvtGA0ZHQvdC90L7RgdGC0LgiLCLQodGA0LDQstC90LjRgtC1INGB0LLQvtC4INGC0YDQtdCx0L7QstCw0L3QuNGPINC6INGB0LXQsdC1INC4INC+0LrRgNGD0LbQsNGO0YnQuNC8LiIsItCe0LHRgdGD0LTQuNGC0LUsINGH0YLQviDQutCw0LbQtNGL0Lkg0YHRh9C40YLQsNC10YIg0YHQv9GA0LDQstC10LTQu9C40LLRi9C8INCy0LrQu9Cw0LTQvtC8LiJdLFsi0J7RgtGI0LXQu9GM0L3QuNC6Iiwi0JPQu9GD0LHQuNC90LAg0Lgg0LjRgdGB0LvQtdC00L7QstCw0L3QuNC1Iiwi0J3QsNC50LTQuNGC0LUg0LLRgNC10LzRjyDQtNC70Y8g0YDQsNC30LzRi9GI0LvQtdC90LjRjyDQuCDRh9C10LvQvtCy0LXQutCwINC00LvRjyDQvtCx0YHRg9C20LTQtdC90LjRjy4iLCLQlNC+0LPQvtCy0L7RgNC40YLQtdGB0Ywg0L4g0LvQuNGH0L3QvtC8INC/0YDQvtGB0YLRgNCw0L3RgdGC0LLQtSDQuCDQstGA0LXQvNC10L3QuCDQstC00LLQvtGR0LwuIl0sWyLQmtC+0LvQtdGB0L4g0KTQvtGA0YLRg9C90YsiLCLQmNC30LzQtdC90LXQvdC40Y8g0Lgg0LPQuNCx0LrQvtGB0YLRjCIsItCg0LDQt9C00LXQu9C40YLQtSDQvtCx0YHRgtC+0Y/RgtC10LvRjNGB0YLQstCwINC90LAg0LfQsNCy0LjRgdGP0YnQuNC1INC4INC90LUg0LfQsNCy0LjRgdGP0YnQuNC1INC+0YIg0LLQsNGBLiIsItCe0LHRgdGD0LTQuNGC0LUsINGH0YLQviDQv9C+0LzQvtCz0LDQtdGCINC/0LDRgNC1INCy0L4g0LLRgNC10LzRjyDQv9C10YDQtdC80LXQvS4iXSxbItCh0LjQu9CwIiwi0K3QvdC10YDQs9C40Y8g0Lgg0LLRi9C00LXRgNC20LrQsCIsItCf0L7Qv9GA0L7QsdGD0LnRgtC1INGA0LXQs9GD0LvRj9GA0L3QvtGB0YLRjCDQstC80LXRgdGC0L4g0L/QtdGA0LXQs9GA0YPQt9C60LguIiwi0JPQvtCy0L7RgNC40YLQtSDQviDRgNCw0LfQtNGA0LDQttC10L3QuNC4INGB0L/QvtC60L7QudC90L4sINC00L4g0L3QsNC60L7Qv9C70LXQvdC40Y8g0LrQvtC90YTQu9C40LrRgtCwLiJdLFsi0J/QvtCy0LXRiNC10L3QvdGL0LkiLCLQndC+0LLRi9C5INCy0LfQs9C70Y/QtCDQuCDQv9Cw0YPQt9CwIiwi0J/QvtGB0LzQvtGC0YDQuNGC0LUg0L3QsCDRgdC70L7QttC90L7RgdGC0Ywg0YEg0L/QvtC30LjRhtC40Lgg0YHRgtC+0YDQvtC90L3QtdCz0L4g0L3QsNCx0LvRjtC00LDRgtC10LvRjy4iLCLQn9GA0L7QstC10YDRjNGC0LUsINC80L7QttC10YIg0LvQuCDQutCw0LbQtNGL0Lkg0YHQstC+0LHQvtC00L3QviDRgdC60LDQt9Cw0YLRjCDCq9C90LXRgsK7LiJdLFsi0KLRgNCw0L3RgdGE0L7RgNC80LDRhtC40Y8iLCLQl9Cw0LLQtdGA0YjQtdC90LjQtSDQuCDQvtCx0L3QvtCy0LvQtdC90LjQtSIsItCS0YvQsdC10YDQuNGC0LUg0L/RgNC40LLRi9GH0LrRgywg0LrQvtGC0L7RgNGD0Y4g0LPQvtGC0L7QstGLINC/0L7RgdGC0LXQv9C10L3QvdC+INC40LfQvNC10L3QuNGC0YwuIiwi0J7QsdGB0YPQtNC40YLQtSwg0LrQsNC60LjQtSDQtNC+0LPQvtCy0L7RgNGR0L3QvdC+0YHRgtC4INC/0L7RgNCwINC/0LXRgNC10YHQvNC+0YLRgNC10YLRjC4iXSxbItCj0LzQtdGA0LXQvdC90L7RgdGC0YwiLCLQoNC40YLQvCDQuCDRgdC+0LPQu9Cw0YHQvtCy0LDQvdC40LUiLCLQndCw0LnQtNC40YLQtSDQvdC10LHQvtC70YzRiNC+0Lkg0YjQsNCzINC80LXQttC00YMg0LrRgNCw0LnQvdC+0YHRgtGP0LzQuC4iLCLQn9C+0LTQsdC10YDQuNGC0LUg0YPQtNC+0LHQvdGL0Lkg0L7QsdC+0LjQvCDRgdC/0L7RgdC+0LEg0L7QsdGB0YPQttC00LXQvdC40Y8g0YDQsNC30L3QvtCz0LvQsNGB0LjQuS4iXSxbItCU0YzRj9Cy0L7QuyIsItCW0LXQu9Cw0L3QuNGPINC4INC/0YDQuNCy0Y/Qt9Cw0L3QvdC+0YHRgtC4Iiwi0J3QsNC30L7QstC40YLQtSDQv9C+0YLRgNC10LHQvdC+0YHRgtGMLCDRgdGC0L7Rj9GJ0YPRjiDQt9CwINGB0LjQu9GM0L3Ri9C8INC20LXQu9Cw0L3QuNC10LwuIiwi0J7QsdGB0YPQtNC40YLQtSDRgNC10LLQvdC+0YHRgtGMINC4INCz0YDQsNC90LjRhtGLINCx0LXQtyDQvtCx0LLQuNC90LXQvdC40LkuIl0sWyLQkdCw0YjQvdGPIiwi0J/RgNC+0LLQtdGA0LrQsCDQvtC/0L7RgCDQuCDQv9C10YDQtdGB0LzQvtGC0YAiLCLQn9GA0L7QstC10YDRjNGC0LUg0L7QtNC40L0g0L/RgNC40LLRi9GH0L3Ri9C5INCy0YvQstC+0LQg0L3QsCDRhNCw0LrRgtCw0YUuIiwi0J7QsdGB0YPQttC00LDQudGC0LUg0LrQvtC90LrRgNC10YLQvdGL0Lkg0L/QvtGB0YLRg9C/0L7Quiwg0LAg0L3QtSDQu9C40YfQvdC+0YHRgtGMINC/0LDRgNGC0L3RkdGA0LAuIl0sWyLQl9Cy0LXQt9C00LAiLCLQktC00L7RhdC90L7QstC10L3QuNC1INC4INC+0YLQutGA0YvRgtC+0YHRgtGMIiwi0KHQtNC10LvQsNC50YLQtSDQvNCw0LvQtdC90YzQutC40Lkg0YjQsNCzINC6INC30L3QsNGH0LjQvNC+0Lkg0LjQtNC10LUuIiwi0J/QvtC00LXQu9C40YLQtdGB0Ywg0L3QsNC00LXQttC00LDQvNC4INC4INGD0LfQvdCw0LnRgtC1LCDQutCw0LrQsNGPINC/0L7QtNC00LXRgNC20LrQsCDRg9C80LXRgdGC0L3QsC4iXSxbItCb0YPQvdCwIiwi0KfRg9Cy0YHRgtCy0LjRgtC10LvRjNC90L7RgdGC0Ywg0Lgg0LLQvtC+0LHRgNCw0LbQtdC90LjQtSIsItCX0LDQv9C40YjQuNGC0LUsINGH0YLQviDQuNC30LLQtdGB0YLQvdC+INGC0L7Rh9C90L4sINCwINGH0YLQviDQv9C+0LrQsCDQv9GA0LXQtNC/0L7Qu9Cw0LPQsNC10YLRgdGPLiIsItCj0YLQvtGH0L3QuNGC0LUg0YHQvNGL0YHQuyDRgdC70L7Qsiwg0L/RgNC10LbQtNC1INGH0LXQvCDQtNC10LvQsNGC0Ywg0LLRi9Cy0L7QtNGLLiJdLFsi0KHQvtC70L3RhtC1Iiwi0J7RgtC60YDRi9GC0L7RgdGC0Ywg0Lgg0YDQsNC00L7RgdGC0YwiLCLQntGC0LzQtdGC0YzRgtC1INGB0LLQvtC5INC/0YDQvtCz0YDQtdGB0YEg0LHQtdC3INGB0YDQsNCy0L3QtdC90LjRjyDRgSDQtNGA0YPQs9C40LzQuC4iLCLQndCw0LnQtNC40YLQtSDQv9GA0L7RgdGC0L7QtSDQt9Cw0L3Rj9GC0LjQtSwg0LrQvtGC0L7RgNC+0LUg0YDQsNC00YPQtdGCINC+0LHQvtC40YUuIl0sWyLQodGD0LQiLCLQn9C10YDQtdC+0YHQvNGL0YHQu9C10L3QuNC1INC4INGB0LLRj9C30Ywg0YEg0L/RgNC+0YjQu9GL0LwiLCLQntGC0LTQtdC70LjRgtC1INGB0LLQvtC4INGG0LXQu9C4INC+0YIg0YHQtdC80LXQudC90YvRhSDRg9GB0YLQsNC90L7QstC+0LouIiwi0J7QsdGB0YPQtNC40YLQtSDQstC70LjRj9C90LjQtSDRgdC10LzQtdC50L3Ri9GFINC/0YDQuNCy0YvRh9C10Log0L3QsCDQstCw0YjRgyDQv9Cw0YDRgy4iXSxbItCc0LjRgCIsItCm0LXQu9C+0YHRgtC90L7RgdGC0Ywg0Lgg0LfQsNCy0LXRgNGI0LXQvdC40LUiLCLQl9Cw0LLQtdGA0YjQuNGC0LUg0L7QtNC40L0g0Y3RgtCw0L8g0Lgg0L3QsNC30L7QstC40YLQtSDQv9C+0LvRg9GH0LXQvdC90YvQuSDQvtC/0YvRgi4iLCLQodC+0LPQu9Cw0YHRg9C50YLQtSDQvtCx0YnRg9GOINGG0LXQu9GMLCDRgdC+0YXRgNCw0L3Rj9GPINC40L3RgtC10YDQtdGB0Ysg0LrQsNC20LTQvtCz0L4uIl0sWyLQqNGD0YIiLCLQm9GO0LHQvtC/0YvRgtGB0YLQstC+INC4INC90LDRh9Cw0LvQviIsItCf0L7Qv9GA0L7QsdGD0LnRgtC1INC90L7QstC+0LUg0LIg0L3QtdCx0L7Qu9GM0YjQvtC8INC4INC+0LHRgNCw0YLQuNC80L7QvCDRhNC+0YDQvNCw0YLQtS4iLCLQntGB0YLQsNCy0YzRgtC1INC80LXRgdGC0L4g0YHQv9C+0L3RgtCw0L3QvdC+0YHRgtC4LCDRgdC+0YXRgNCw0L3Rj9GPINC00L7Qs9C+0LLQvtGA0ZHQvdC90L7RgdGC0LguIl1d'),c=>c.charCodeAt(0))));
+const $=id=>document.getElementById(id);
+const titles={personal:['Личная матрица','Введите дату рождения, чтобы увидеть пять основных позиций.'],pair:['Совместимость пары','Укажите две даты, чтобы увидеть общую тему и другие позиции пары.'],daily:['Энергия дня','Введите дату рождения, чтобы получить расчёт на сегодня по местному времени.']};
+const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Опыт','Общий путь','Главная тема'],daily:['Энергия дня']};
+let mode='personal', values=[], selected=0;
+function reset(){ $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid'); }
+function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function show(index){
+ selected=index;
+ const [label,theme,practice,relation]=catalog[values[index]-1];
+ const el=$('insight');el.textContent='';
+ el.append(node('h3',names[mode][index]+' · '+label),node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
+ for(const b of $('positions').children)b.setAttribute('aria-pressed',String(Number(b.dataset.position)===index));
+}
+[$('first'),$('second')].forEach(input=>{input.max=today();input.addEventListener('input',reset)});
+function invalid(input,message){$('error').textContent=message;$('error').hidden=false;input.setAttribute('aria-invalid','true');input.focus()}
+$('calc').addEventListener('submit',e=>{
+ e.preventDefault();reset();
+ const t=today(),a=date($('first').value,t),b=date($('second').value,t);
+ if(!a)return invalid($('first'),'Укажите действительную дату рождения, не позже сегодняшнего дня.');
+ if(mode==='pair'&&!b)return invalid($('second'),'Укажите действительную дату рождения второго человека.');
+ const one=personal(a);
+ values=mode==='pair'?pair(one,personal(b)):mode==='daily'?[daily(one,date(t,t))]:one;
+ const headline=values.length-1, energy=values[headline];
+ $('result-title').textContent=titles[mode][0]+': '+catalog[energy-1][0];
+ $('summary').textContent=mode==='daily'?'Расчёт на '+t.split('-').reverse().join('.'):'Нажмите на позицию, чтобы прочитать её трактовку.';
+ $('number').textContent=energy;
+ const box=$('positions');box.textContent='';box.hidden=values.length===1;
+ values.forEach((value,i)=>{const b=node('button','');b.type='button';b.className='point';b.dataset.position=i;b.append(node('strong',value),node('span',names[mode][i]));b.addEventListener('click',()=>show(i));box.append(b)});
+ show(headline);$('result').hidden=false;$('result-title').focus();
+});
+$('share').addEventListener('click',async()=>{
+ const energy=values[selected],entry=catalog[energy-1];
+ const text='Destiny 22: '+names[mode][selected]+' '+energy+' · '+entry[0]+'\n'+entry[1]+'\n'+location.href.split(/[?#]/)[0];
+ try {if(navigator.share){await navigator.share({text});return}} catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);$('feedback').textContent='Результат скопирован без даты рождения.'}catch{$('feedback').textContent=text}
+});
+</script></body></html>
