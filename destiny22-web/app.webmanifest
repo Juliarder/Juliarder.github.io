@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Destiny 22 · Матрица судьбы",
+  "short_name": "Destiny 22",
+  "description": "Личная матрица, совместимость и энергия дня.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f4f6fb",
+  "background_color": "#f4f6fb",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

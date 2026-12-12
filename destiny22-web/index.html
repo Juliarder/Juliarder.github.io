@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
+<meta name="destiny22-shell" content="pwa-20261213-1">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
 <style>
@@ -72,7 +74,7 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <div id="map-panel" hidden><div id="map" class="matrix-map" role="group" aria-label="Карта пяти основных позиций"><svg viewBox="0 0 360 328" preserveAspectRatio="none" aria-hidden="true"><path d="M180 31 293 161 180 287 67 161Z M180 31V287 M67 161H293" stroke="#a9bbee" stroke-width="2" fill="none"/></svg></div><p class="small map-hint">Нажмите на число, чтобы прочитать трактовку под картой.</p></div><div class="positions" id="positions" aria-label="Позиции матрицы"></div>
 <div class="insight" id="insight" tabindex="-1"></div><div id="topics" class="topic-block" hidden><details><summary>Показать дополнительные точки</summary><p class="small">Род, деньги, отношения, профессия и самореализация. Здесь доступны краткие трактовки, не полные разборы.</p><div id="topic-points" class="positions"></div></details></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
 </section>
-<aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari, нажмите «Поделиться», затем «На экран Домой» и «Добавить».</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
+<aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari: «Поделиться» → «На экран Домой» → «Добавить». После установки откройте Destiny 22 с иконки при включённом интернете и дождитесь сообщения о готовности. Вход и оплата требуют интернета.</p><p id="offline-ready" class="small" role="status" hidden>Бесплатные расчёты готовы к работе без интернета.</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
 </main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
 <script src="matrix-readings-v1.js"></script>
 <script src="free-readings-v1.js"></script>
@@ -362,4 +364,10 @@ $('share').addEventListener('click',async()=>{
  try {if(navigator.share){await navigator.share({text});return}} catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);$('feedback').textContent='Результат скопирован без даты рождения.'}catch{$('feedback').textContent=text}
 });
+
+if('serviceWorker' in navigator&&window.isSecureContext){
+ const showOfflineReady=()=>{$('offline-ready').hidden=!navigator.serviceWorker.controller};
+ navigator.serviceWorker.addEventListener('controllerchange',showOfflineReady);
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(showOfflineReady).catch(()=>{});
+}
 </script></body></html>
