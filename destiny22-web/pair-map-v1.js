@@ -40,13 +40,46 @@ window.D22Pair=(()=>{
  ['Отношения в паре',['R2','D1'],'Сравните, как вы выражаете близость и как хотите её получать. То, что одному кажется заботой, второй может воспринимать как давление или как помощь не в тот момент.','Каждый приводит по одному примеру заботы, которую ценит, и одной просьбе, которую хочет научиться произносить прямо.'],
  ['Кармические уроки',['D2','L2'],'В этой трактовке «кармический урок» означает повод заметить повторение, а не приговор или долг. Разберите, из-за чего начинается привычный круг и какое своё действие можно изменить.','Найдите самую раннюю точку, где можно ответить иначе. Договоритесь об одной фразе, чтобы остановиться и начать разговор заново.']
  ];
+ const sharedPositions=[["A",72,360,"Общая опора","Какие привычки и договорённости помогают вам действовать как команда, когда планы рушатся. Проверьте, по-прежнему ли эта опора помогает обоим."],["B",360,72,"Бытовой стиль","Как вы делите дела, отдыхаете и решаете мелкие вопросы. Один и тот же спор о порядке может быть разговором о разных ожиданиях от дома."],["C",648,360,"Слабое место","Где привычный сильный приём перестаёт работать. Например, чёткий учёт вклада помогает делить расходы, но не заменяет разговор о том, что кажется несправедливым."],["D",360,648,"Хронические ссоры","Как начинается тот самый спор, к которому вы возвращаетесь. Важнее заметить первый повторяющийся шаг, чем выяснить, кто сказал последнее слово."],["E",360,360,"Как вас видят другие","Что близкие первым замечают в вас двоих: как вы поддерживаете друг друга, спорите или принимаете решения. Внешнее впечатление может не совпадать с тем, какими вы бываете наедине."],["F",148,148,"Поведение мужчины","Как мужчина проявляется именно в этой паре: берёт инициативу, предлагает решения или ждёт, пока его позовут. Это описание роли, а не обязанность."],["G",572,148,"Поведение женщины","Как женщина ведёт себя именно в этом союзе: говорит о самом важном, сглаживает конфликт или берёт на себя организацию. Это повод сравнить ожидания, а не правило."],["H",572,572,"Чего не хватает мужчине","Какой поддержки мужчина может ждать от партнёрши, не формулируя просьбу. Сверьте, действительно ли это важно ему, а не угадывайте за него."],["I",148,572,"Чего не хватает женщине","Какую потребность женщине бывает трудно назвать напрямую. Посмотрите на обычную ситуацию, где проще попросить, чем ждать, что партнёр догадается."],["J",200,360,"Реализация в социуме","Какую роль вы берёте на себя вдвоём среди людей: собираете компанию, доводите дело или помогаете договориться. Ищите примеры, где этого не получилось бы по отдельности."],["K",360,200,"Талант от Бога","Глубинный общий дар: что получается лучше, когда один начинает, а второй подхватывает. Заметнее всего он в деле, которое оба считают своим."],["L",520,360,"Финансовый канал","Что у вас получается делать вдвоём и как это может приносить деньги. Это подсказка о распределении ролей, а не прогноз дохода."],["M",360,520,"Что вас сближает","После чего вы снова чувствуете себя парой: совместного дела, спокойного разговора или времени вдвоём. Не всякое общее занятие даёт этот эффект."],["O",141,360,"Зона комфорта","В каких условиях вам обоим спокойно вместе. Это точка опоры для трудных разговоров, а не причина обходить их совсем."],["P",360,141,"Второй талант","Дополнительная сила пары, которая выручает, когда привычное решение не подходит. Вспомните, что вы неожиданно хорошо сделали вместе впервые."],["Q",578,360,"Финансовые уязвимости","Где теряются деньги или возможности: не только на расходах, но и на решениях, которые долго остаются ничьей ответственностью."],["N",360,578,"Глубинный кармический хвост","Символическая точка повторяющихся ситуаций, которые не обязательно заканчиваются ссорой. Смотрите, что вы оба делаете одинаково, даже когда обстоятельства меняются."],["S",295,360,"Страхи и блоки","Какая неозвученная тревога может влиять на общие решения. Вместо того чтобы приписывать партнёру мотив, попробуйте назвать собственный риск."],["T",360,270,"Планета удовольствий","Какой отдых действительно возвращает силы обоим. Отличайте то, после чего вам легче друг с другом, от привычки просто занимать один и тот же вечер."],["F2",215,215,"Талант мужской линии","Полезный способ действовать, который вы могли перенять у мужчин в обеих семьях. Необязательно продолжать их дело, чтобы использовать сам навык."],["G2",505,215,"Талант женской линии","Практический семейный талант, заметный у женщин обеих ветвей: как они учили, поддерживали, справлялись с бытом или договаривались."],["H2",505,505,"Хранитель баланса","Как отношения и деньги делят ваше внимание. Хороший ориентир: можно ли поменять рабочий график или расходы, не оставив партнёра перед фактом."],["I2",215,505,"Родовой узел","Где семейные правила сталкиваются. Например, для одного помощь родным само собой разумеется, а второму важнее сначала согласовать её вдвоём."],["F1",185,185,"Мужской род","Маленькие правила и привычки отцов и дедов, которые незаметно стали частью вашего быта. Не каждую семейную привычку нужно переносить в общий дом."],["G1",535,185,"Женский род","Что пришло из привычек матерей и бабушек: как переживать усталость, просить помощь или заботиться о гостях. У каждого правила стоит проверить его цену."],["H1",535,535,"Отцовская линия","Какой пример отец подаёт детям в обычных поступках: как объясняет решения, реагирует на ошибки или просит помощи."],["I1",185,535,"Материнская линия","Что дети могут перенять, наблюдая за матерью: способ заботиться о себе, выстраивать границы и решать семейные дела."],["L2",425,360,"Центр рода","Что обе семьи считали важным, даже если выражали это по-разному. Сравните, какие общие ценности хотите сохранить в своём союзе."],["L1",460,360,"Мост личного и родового","Как привычки обеих семей влияют на вас и какие новые правила вы создаёте вдвоём. Уважение к родным не требует повторять всё дословно."],["R",435,445,"Чего не хватает","Какой детали недостаёт, когда контакт становится хрупким: времени, ясных слов, инициативы или общей договорённости. Ищите одну конкретную вещь."],["R1",395,485,"Какие вы наедине","Что по-настоящему держит или мешает отношениям без свидетелей. Эта точка про реальные разговоры, повседневность и способ мириться."],["R2",475,405,"Совместная реализация","Что можно построить именно вдвоём, а не просто делать параллельно. Подумайте, какой общий результат нравится обоим и где сочетаются ваши сильные стороны."]];
+ const zones={A:'Какие вы как пара',E:'Какие вы как пара',C:'Какие вы как пара',B:'Общий быт',O:'Общий быт',D:'Разногласия',S:'Разногласия',F:'Мужчина и женщина',G:'Мужчина и женщина',H:'Мужчина и женщина',I:'Мужчина и женщина',J:'Общие цели',R2:'Общие цели',K:'Ресурсы пары',P:'Ресурсы пары',T:'Ресурсы пары',L:'Деньги',Q:'Деньги',M:'Отношения',R:'Отношения',R1:'Отношения',N:'Кармические уроки',H2:'Баланс',H1:'Вы как родители',I1:'Вы как родители'};
+ function pairPositions(first,second,reduce){
+  const one=window.D22PersonalMap.referenceValues(first,reduce);
+  const two=window.D22PersonalMap.referenceValues(second,reduce);
+  for(const person of [one,two]){person.H1=reduce(person.H+person.H2);person.I1=reduce(person.I+person.I2);}
+  return Object.fromEntries(sharedPositions.map(([id])=>[id,reduce(one[id]+two[id])]));
+ }
  const svg=(tag,attrs)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
- function render(root,first,second,reduce,catalog,node){
+ function render(root,first,second,reduce,catalog,node,onSharePoint){
   const p=diagram(first,reduce),q=diagram(second,reduce);
   const joint=Object.fromEntries(Object.keys(p).map(k=>[k,reduce(p[k]+q[k])]));
   const s1=summary(p,reduce),s2=summary(q,reduce);
   const keys={...joint,...Object.fromEntries(Object.keys(s1).map(k=>[k,reduce(s1[k]+s2[k])]))};
   root.replaceChildren();
+  const dialog=node('dialog','');dialog.className='pair-popup';
+  dialog.setAttribute('aria-labelledby','pair-popup-title');dialog.setAttribute('aria-describedby','pair-popup-description');
+  const dialogTitle=node('h3','');dialogTitle.id='pair-popup-title';
+  const arcana=node('span','');arcana.className='pair-popup-number';arcana.setAttribute('aria-hidden','true');
+  const meta=node('p','');meta.className='pair-popup-meta';
+  const description=node('p','');description.className='pair-popup-description';description.id='pair-popup-description';
+  const info=node('div','');info.append(dialogTitle,meta);
+  const header=node('div','');header.className='pair-popup-header';header.append(arcana,info);
+  const close=node('button','×');close.type='button';close.className='pair-popup-close';close.setAttribute('aria-label','Закрыть подсказку');
+  close.addEventListener('click',()=>dialog.close());
+  let backdropDown=false, previousFocus=null;
+  dialog.addEventListener('pointerdown',e=>{backdropDown=e.target===dialog;});
+  dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();
+   if(backdropDown&&e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
+   backdropDown=false;
+  });
+  dialog.addEventListener('close',()=>previousFocus?.focus({preventScroll:true}));
+  dialog.append(close,header,description);root.append(dialog);
+  function openPoint(trigger,title,number,section,copy){
+   previousFocus=trigger;dialogTitle.textContent=title;arcana.textContent=number;
+   meta.textContent='Аркан '+number+' · Раздел: '+section;description.textContent=copy;
+   onSharePoint?.(title,number,copy);
+   if(!dialog.open)dialog.showModal();
+   close.focus({preventScroll:true});
+  }
   function map(title,m,id){
    const card=node('section','');card.className='pair-map-card';card.dataset.pairMap=id;
    const chart=node('div','');chart.className='pair-diagram';chart.setAttribute('role','group');chart.setAttribute('aria-label',title);
@@ -62,33 +95,34 @@ window.D22Pair=(()=>{
    };
    mark(42,38.5,'Мужской род','#7044ad',2.45,'rotate(45 42 38.5)');
    mark(58.5,38.5,'Женский род','#b04372',2.45,'rotate(-45 58.5 38.5)');
-   mark(50,56,'Зона комфорта','#463253',2.3);
-   mark(69,52.6,String.fromCharCode(36),'#397a2b',3.65);
-   mark(55.8,61.1,'♥','#bf2943',3.65);
+   if(id!=='shared')mark(50,56,'Зона комфорта','#463253',2.3);
+   mark(id==='shared'?66:69,id==='shared'?53.5:52.6,String.fromCharCode(36),'#397a2b',3.65);
+   mark(id==='shared'?52.5:55.8,id==='shared'?65:61.1,'♥','#bf2943',3.65);
    chart.append(img);
    if(id!=='shared')chart.append(window.D22PersonalMap.perimeter(id==='first'?first:second,reduce));
    const hint=node('p','Нажмите на любой аркан, чтобы увидеть короткое описание.');hint.className='small';
-   const note=node('div','');note.className='pair-point-note';note.setAttribute('role','status');note.hidden=true;
    const list=node('details','');list.className='pair-point-list';
    const buttons=node('div','');buttons.className='pair-point-buttons';
    const labelFor=k=>labels[k]||labels[k[0]]+(k.endsWith('1')?' · внешний аркан':' · внутренний аркан');
-   for(const [k,[x,y]] of Object.entries(pos)){
-    const value=m[k],[name,theme,,relation]=catalog[value-1],label=labelFor(k);
+   const shared=id==='shared';
+   const entries=shared?sharedPositions.map(([k,x,y,label,copy])=>[k,[50+(x-360)*.139,49+(y-360)*.139],label,copy]):Object.entries(pos);
+   for(const [k,[x,y],positionTitle,positionCopy] of entries){
+    const value=m[k],[name,theme,,relation]=catalog[value-1],label=positionTitle??labelFor(k);
     const b=node('button',value); b.type='button'; b.className='pair-arcana';b.dataset.arcana=k;
+    if(shared&&['F1','G1','H1','I1','L1','L2'].includes(k))b.classList.add('pair-tight');
     b.dataset.kind=k.length===1&&'ABCDE'.includes(k)?k:k.length===1&&'FGHI'.includes(k)?'corner':'inner';
     b.style.left=x+'%';b.style.top=y+'%'; b.setAttribute('aria-label',label+': '+value+' '+name);
     b.setAttribute('aria-pressed','false');
-    const activate=()=>{chart.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');
-     note.replaceChildren(node('strong',label+' · '+value+' «'+name+'»'),node('p',theme+'. '+relation));
-     note.hidden=false;note.scrollIntoView({block:'nearest'});
+    const activate=event=>{root.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');
+     openPoint(event.currentTarget,label,value,shared?(zones[k]??'Родовые линии'):title,positionCopy??(theme+'. '+relation));
     };
     b.addEventListener('click',activate);chart.append(b);
     const alt=node('button',label+' · '+value);alt.type='button';alt.addEventListener('click',activate);buttons.append(alt);
    }
    list.append(node('summary','Все точки списком'),buttons);
-   card.append(node('h3',title),chart,hint,note,list);root.append(card);
+   card.append(node('h3',title),chart,hint,list);root.append(card);
   }
-  map('Карта первого партнёра',p,'first');map('Карта второго партнёра',q,'second');map('Матрица совместимости',joint,'shared');
+  map('Карта первого партнёра',p,'first');map('Карта второго партнёра',q,'second');map('Матрица совместимости',pairPositions(first,second,reduce),'shared');
   const reading=node('section','');reading.className='pair-deep';reading.append(node('h3','Разбор совместимости'));
   for(const [title,ids,body,step] of sections){
    const panel=node('details',''); panel.className='pair-deep-topic';
