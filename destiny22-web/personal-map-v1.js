@@ -53,6 +53,10 @@ window.D22PersonalMap=(()=>{
    text(50,54.8,'Зона комфорта',{'font-size':2.1}),
    svg('path',{d:'M50 74.4 75.7 49',stroke:'#9d8ca6','stroke-width':.3,'stroke-dasharray':'1.1 1.05',fill:'none'}),
    text(65.2,54.3,'$',{fill:'#397a2b','font-size':4.8}),text(54.5,63.5,'♥',{fill:'#bf2943','font-size':4.6}));
+  addAgeScale(root,scale,trace,text);
+  return root;
+ }
+ function addAgeScale(root,scale,trace,text){
   for(let i=0;i<8;i++){
    const {point:[x,y],age,periods}=scale[i],[x2,y2]=turns[(i+1)%8];
    const [dx,dy]=[x2-x,y2-y],l=Math.hypot(dx,dy),nx=dy/l,ny=-dx/l;
@@ -70,6 +74,11 @@ window.D22PersonalMap=(()=>{
     root.append(group);
    });
   }
+ }
+ function perimeter(values,reduce){
+  const root=svg("svg",{viewBox:"0 0 100 100","aria-hidden":"true"});
+  root.append(svg("polygon",{points:turns.map(([x,y])=>x+","+y).join(" "),fill:"none",stroke:"#4c4154","stroke-width":".32"}));
+  addAgeScale(root,ageScale(values,reduce),(d,stroke,w)=>svg("path",{d,stroke,"stroke-width":w,fill:"none"}),(x,y,caption,opt)=>svg("text",{x,y,fill:"#463253","text-anchor":"middle","dominant-baseline":"central",...opt},caption));
   return root;
  }
  function render(map,panel,v,reduce,catalog,node,openReading){
@@ -127,5 +136,5 @@ window.D22PersonalMap=(()=>{
   const hint=node('p','Нажмите на аркан, чтобы открыть его трактовку.');hint.className='small';
   panel.replaceChildren(title,controls,map,hint,legend,note,help,ages);
  }
- return {render,points,ageScale};
+ return {render,points,ageScale,perimeter};
 })();

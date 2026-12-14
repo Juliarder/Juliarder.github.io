@@ -56,7 +56,17 @@ window.D22Pair=(()=>{
     ['M50 9.8 88.6 49 50 87.8 11.4 49Z M22.9 21.2H77.1V76.3H22.9Z M50 9.8V87.8 M11.4 49H88.6','#75698a',.42],
     ['M22.9 21.2 77.1 76.3','#7044ad',.48],['M22.9 76.3 77.1 21.2','#b04372',.48],
     ['M50 74.4 75.7 49','#9b7fa8',.36]])img.append(svg('path',{d,stroke,'stroke-width':w,fill:'none'}));
+   const mark=(x,y,copy,fill,size,transform='')=>{
+    const label=svg('text',{x,y,fill,'font-size':size,'font-weight':700,'text-anchor':'middle','dominant-baseline':'central',transform});
+    label.textContent=copy;img.append(label);
+   };
+   mark(42,38.5,'Мужской род','#7044ad',2.45,'rotate(45 42 38.5)');
+   mark(58.5,38.5,'Женский род','#b04372',2.45,'rotate(-45 58.5 38.5)');
+   mark(50,56,'Зона комфорта','#463253',2.3);
+   mark(69,52.6,String.fromCharCode(36),'#397a2b',3.65);
+   mark(55.8,61.1,'♥','#bf2943',3.65);
    chart.append(img);
+   if(id!=='shared')chart.append(window.D22PersonalMap.perimeter(id==='first'?first:second,reduce));
    const hint=node('p','Нажмите на любой аркан, чтобы увидеть короткое описание.');hint.className='small';
    const note=node('div','');note.className='pair-point-note';note.setAttribute('role','status');note.hidden=true;
    const list=node('details','');list.className='pair-point-list';
