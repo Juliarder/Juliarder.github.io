@@ -1,13 +1,13 @@
 'use strict';
 const prefix='codora-destiny22-offline-';
-const cacheName=prefix+'20261213-1';
+const cacheName=prefix+'20261214-pair1';
 const base=self.registration.scope;
 const main=new URL('index.html',base).href;
-const staticFiles=new Set(['app.webmanifest','icon-180.png','icon-192.png','icon-512.png','matrix-readings-v1.js','free-readings-v1.js'].map(x=>new URL(x,base).href));
+const staticFiles=new Set(['app.webmanifest','icon-180.png','icon-192.png','icon-512.png','matrix-readings-v1.js','free-readings-v1.js','pair-map-v1.js'].map(x=>new URL(x,base).href));
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const shell=await fetch(main,{cache:'reload',credentials:'omit',redirect:'error'});
-  if(!shell.ok||!(await shell.clone().text()).includes('<meta name="destiny22-shell" content="pwa-20261213-1">'))throw Error('Shell not ready');
+  if(!shell.ok||!(await shell.clone().text()).includes('<meta name="destiny22-shell" content="pwa-20261214-pair1">'))throw Error('Shell not ready');
   const cache=await caches.open(cacheName);
   await cache.addAll([...staticFiles].map(u=>new Request(u,{cache:'reload',credentials:'omit',redirect:'error'})));
   await cache.put(main,shell);

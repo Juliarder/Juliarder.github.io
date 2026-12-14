@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
-<meta name="destiny22-shell" content="pwa-20261213-1">
+<meta name="destiny22-shell" content="pwa-20261214-pair1">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
@@ -43,6 +43,23 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 
 .calendar-type{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:0 0 .35rem;font-weight:600;color:var(--ink)}.calendar-type input{margin:0;width:1.15rem;min-height:unset;height:1.15rem;accent-color:var(--accent)}
 .pair-summary{padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;background:white}.pair-summary p{margin:.4rem 0 0}
+
+#pair-report{display:grid;gap:1rem;margin-top:1rem}
+#result-title{scroll-margin-top:1rem}
+.pair-map-card,.pair-deep{min-width:0;border:1px solid var(--line);border-radius:16px;padding:clamp(.65rem,2.5vw,1.15rem);background:white}
+.pair-map-card h3{text-align:center}.pair-map-card>p{text-align:center}
+.pair-diagram{position:relative;max-width:510px;margin:.45rem auto 0;aspect-ratio:1;background:#fbf9fe;border-radius:12px}
+.pair-diagram svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pair-arcana{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:0;width:5.25%;aspect-ratio:1;border:1px solid #816897;border-radius:50%;line-height:1;font-size:clamp(9px,2.5vw,14px);padding:0;background:#fff;color:#2c1f3a;font-weight:750}
+.pair-arcana[data-kind="corner"]{width:7.6%;background:#ede4fb}
+.pair-arcana[data-kind="A"],.pair-arcana[data-kind="B"],.pair-arcana[data-kind="C"],.pair-arcana[data-kind="D"],.pair-arcana[data-kind="E"]{width:8%;font-size:clamp(11px,3vw,20px);background:#8c367f;color:white;border:1px solid white}
+.pair-arcana[data-kind="C"],.pair-arcana[data-kind="D"]{background:#a83240}
+.pair-arcana[data-kind="E"]{background:#f3cc5b;color:#2c1f3a}
+.pair-arcana[aria-pressed=true]{outline:2px solid #244fc2;z-index:2}
+.pair-point-note,.pair-deep-topic{border:1px solid var(--line);border-radius:12px;background:#f7f9ff;padding:.65rem .8rem;margin-top:.6rem}
+.pair-point-note p,.pair-deep-topic p{margin:.5rem 0}.pair-deep-topic summary:before{flex:none}
+.pair-point-list summary{margin-top:.45rem;font-size:.88rem}.pair-point-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.35rem}
+.pair-point-buttons button{background:white;border:1px solid var(--line);border-radius:8px;min-height:44px;color:var(--ink);font-size:.875rem}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><a class="studio" href="https://destiny22-backend-destiny22.msk1.amvera.tech/web/account">Войти · Premium</a></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
@@ -50,14 +67,14 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <button class="nav" type="button" data-mode="personal" aria-pressed="true">Матрица</button><button class="nav" type="button" data-mode="pair" aria-pressed="false">Пара</button><button class="nav" type="button" data-mode="daily" aria-pressed="false">Сегодня</button><button class="nav" type="button" data-mode="calendar" aria-pressed="false">Календарь</button><button class="nav" type="button" data-mode="year" aria-pressed="false">Личный год</button></nav>
 <h2 id="calc-title">Личная матрица</h2><p id="calc-note" class="small">Введите дату рождения, чтобы увидеть пять основных позиций.</p>
 <form id="calc" novalidate><label class="calendar-type" id="calendar-type" hidden><input type="checkbox" id="general-date">Общий расчёт без даты рождения</label><div class="fields">
-<label id="first-label">Ваша дата рождения<input id="first" type="date" min="1900-01-01" required></label>
+<label id="first-label"><span id="first-caption">Ваша дата рождения</span><input id="first" type="date" min="1900-01-01" required></label>
 <label id="calendar-label" hidden>Дата для расчёта<input id="calendar-date" type="date" min="1900-01-01" max="2099-12-31" disabled></label>
 <label id="year-label" hidden>Возраст и год начала периода<select id="year-age" disabled aria-describedby="year-help"></select></label>
-<label id="pair-choice" hidden>Второй человек<select id="pair-profile" disabled><option value="">Ввести дату вручную</option></select></label>
-<label id="second-label" hidden>Дата рождения партнёра<input id="second" type="date" min="1900-01-01" disabled></label></div>
+<label id="pair-choice" hidden>Подставить дату из сохранённого профиля<select id="pair-profile" disabled><option value="">Ввести дату вручную</option></select></label>
+<label id="second-label" hidden>Дата рождения второго партнёра<input id="second" type="date" min="1900-01-01" disabled></label></div>
 <p id="year-help" class="small" hidden>Личный год начинается в день рождения, а не 1 января.</p>
 <p id="error" class="error" role="alert" hidden></p>
-<button class="primary" type="submit">Рассчитать</button><p class="small">Даты обрабатываются в браузере. Мы не отправляем их на сервер.</p><p id="calendar-note" class="small" hidden>В общем режиме дата рождения не используется. Для персонального расчёта снимите отметку.</p></form>
+<button class="primary" type="submit" id="calc-submit">Рассчитать</button><p class="small">Даты обрабатываются в браузере. Мы не отправляем их на сервер.</p><p id="calendar-note" class="small" hidden>В общем режиме дата рождения не используется. Для персонального расчёта снимите отметку.</p></form>
 <details class="profiles" id="profiles"><summary>Мои профили</summary>
 <p class="small">Имена и даты сохраняются в этом браузере, без аккаунта и синхронизации с Android.</p>
 <div class="profile-controls"><label>Сохранённый профиль<select id="saved-profile"><option value="">Ввести дату вручную</option></select></label><button type="button" class="secondary" id="new-profile">Новый профиль</button></div>
@@ -71,13 +88,14 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <noscript><p class="error">Включите JavaScript в браузере, чтобы выполнить расчёт.</p></noscript></section>
 <section id="result" class="card" aria-labelledby="result-title" hidden>
 <div class="result-head"><div><h2 id="result-title" tabindex="-1"></h2><p id="summary" class="small"></p></div><div id="number" class="number" aria-hidden="true"></div></div>
-<div id="map-panel" hidden><div id="map" class="matrix-map" role="group" aria-label="Карта пяти основных позиций"><svg viewBox="0 0 360 328" preserveAspectRatio="none" aria-hidden="true"><path d="M180 31 293 161 180 287 67 161Z M180 31V287 M67 161H293" stroke="#a9bbee" stroke-width="2" fill="none"/></svg></div><p class="small map-hint">Нажмите на число, чтобы прочитать трактовку под картой.</p></div><div class="positions" id="positions" aria-label="Позиции матрицы"></div>
+<div id="pair-report" hidden></div><div id="map-panel" hidden><div id="map" class="matrix-map" role="group" aria-label="Карта пяти основных позиций"><svg viewBox="0 0 360 328" preserveAspectRatio="none" aria-hidden="true"><path d="M180 31 293 161 180 287 67 161Z M180 31V287 M67 161H293" stroke="#a9bbee" stroke-width="2" fill="none"/></svg></div><p class="small map-hint">Нажмите на число, чтобы прочитать трактовку под картой.</p></div><div class="positions" id="positions" aria-label="Позиции матрицы"></div>
 <div class="insight" id="insight" tabindex="-1"></div><div id="topics" class="topic-block" hidden><details><summary>Показать дополнительные точки</summary><p class="small">Род, деньги, отношения, профессия и самореализация. Здесь доступны краткие трактовки, не полные разборы.</p><div id="topic-points" class="positions"></div></details></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
 </section>
 <aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari: «Поделиться» → «На экран Домой» → «Добавить». После установки откройте Destiny 22 с иконки при включённом интернете и дождитесь сообщения о готовности. Вход и оплата требуют интернета.</p><p id="offline-ready" class="small" role="status" hidden>Бесплатные расчёты готовы к работе без интернета.</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
 </main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
 <script src="matrix-readings-v1.js"></script>
 <script src="free-readings-v1.js"></script>
+<script src="pair-map-v1.js"></script>
 <script>
 'use strict';
 
@@ -139,12 +157,14 @@ function populate(select,entries,selectedId){
  select.value=entries.some(x=>x.id===selectedId)?selectedId:'';
 }
 function syncPair(){
- const s=$('pair-profile'),other=findProfile(s.value);
- $('pair-choice').hidden=mode!=='pair'||s.options.length<2;
+ const s=$('pair-profile'),inPair=mode==='pair';
+ $('pair-choice').hidden=!inPair||s.options.length<2;
  s.disabled=$('pair-choice').hidden;
- $('second-label').hidden=mode!=='pair'||!!other;
- $('second').disabled=$('second-label').hidden;
- $('second').required=!$('second').disabled;
+ $('second-label').hidden=!inPair;
+ $('second').disabled=!inPair;
+ $('second').required=inPair;
+ $('first-caption').textContent=inPair?'Дата рождения первого партнёра':'Ваша дата рождения';
+ $('calc-submit').textContent=inPair?'Посмотреть совместимость':'Рассчитать';
 }
 function renderProfiles(){
  const preferred=$('pair-profile').value;
@@ -173,7 +193,12 @@ $('saved-profile').addEventListener('change',()=>{
  if(!persist({...state,active:$('saved-profile').value})){renderProfiles();return}
  $('profile-editor').hidden=true;editing=null;useCurrent();
 });
-$('pair-profile').addEventListener('change',()=>{syncPair();reset()});
+$('pair-profile').addEventListener('change',()=>{
+ const other=findProfile($('pair-profile').value);
+ if(other)$('second').value=other.birth;
+ reset();
+});
+$('second').addEventListener('input',()=>{ $('pair-profile').value=''; });
 $('delete-profile').addEventListener('click',()=>{
  const p=findProfile(state.active);if(!p||!confirm('Удалить профиль «'+p.name+'» из этого браузера?'))return;
  if(!persist({records:state.records.filter(x=>x.id!==p.id),active:''}))return;
@@ -310,7 +335,7 @@ useCurrent();
 function invalid(input,message){$('error').textContent=message;$('error').hidden=false;input.setAttribute('aria-invalid','true');input.focus()}
 $('calc').addEventListener('submit',e=>{
  e.preventDefault();reset();
- const t=today(),a=date($('first').value,t),b=date(findProfile($('pair-profile').value)?.birth||$('second').value,t);
+ const t=today(),a=date($('first').value,t),b=date($('second').value,t);
  let picked=t, extraPoints=[], period='';
  if(mode==='calendar'){
   picked=$('calendar-date').value;
@@ -340,7 +365,13 @@ $('calc').addEventListener('submit',e=>{
  $('result-title').textContent=(mode==='calendar'&&$('general-date').checked?'Общая энергия даты':titles[mode][0])+': '+catalog[energy-1][0];
  $('summary').textContent=(mode==='daily'||mode==='calendar')?'Расчёт на '+picked.split('-').reverse().join('.'):mode==='year'?period:'Нажмите на позицию, чтобы прочитать её трактовку.';
  $('number').textContent=energy;
- const box=$('positions'),map=$('map'),topics=$('topic-points');
+ const box=$('positions'),map=$('map'),topics=$('topic-points'),report=$('pair-report');
+ report.hidden=true;report.replaceChildren();
+ if(mode==='pair'&&window.D22Pair){
+  window.D22Pair.render(report,personal(a),personal(b),reduce,catalog,node);
+  report.hidden=false;
+  $('summary').textContent='Расчёт готов. Ниже три карты и 12 разделов разбора.';
+ }
  box.textContent='';topics.textContent='';
  for(const old of Array.from(map.querySelectorAll('button')))old.remove();
  $('map-panel').hidden=mode!=='personal';$('topics').hidden=mode!=='personal';
@@ -356,7 +387,14 @@ $('calc').addEventListener('submit',e=>{
   b.addEventListener('click',()=>{show(i);if(mode==='personal')$('insight').focus()});
   (inMap?map:mode==='personal'?topics:box).append(b);
  });
- show(headline);$('result').hidden=false;$('result-title').focus();
+ show(headline);$('result').hidden=false;
+ const heading=$('result-title');
+ if(mode==='pair'){
+  document.activeElement?.blur();
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start',behavior:'instant'});
+  requestAnimationFrame(()=>{if(mode==='pair'&&!$('result').hidden)heading.scrollIntoView({block:'start',behavior:'instant'})});
+ }else heading.focus();
 });
 $('share').addEventListener('click',async()=>{
  const energy=values[selected],entry=catalog[energy-1];
