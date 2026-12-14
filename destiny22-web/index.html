@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
-<meta name="destiny22-shell" content="pwa-20261214-pairdetail1">
+<meta name="destiny22-shell" content="pwa-20261214-position1">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
@@ -68,6 +68,7 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .matrix-topic-tile[aria-pressed=true]{border-color:#6889e4;background:var(--light)}
 .matrix-topic-reading{scroll-margin-top:.75rem}.matrix-reading-body{display:grid;gap:.65rem}
 .matrix-reading-body h4{margin:.32rem 0 0;font-size:1rem}.matrix-reading-body p{margin:0}.matrix-reading-body h3{font-size:1.22rem}
+.matrix-position-meaning{padding:.75rem .85rem;border-left:3px solid var(--accent);border-radius:8px;background:var(--light)}
 .matrix-topic-back{justify-self:start;margin-top:.3rem}
 @media(max-width:520px){.matrix-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -298,10 +299,9 @@ function exactReadings(){
  });
  return readingLoad;
 }
-function appendReading(root,title,n,entry,summary){
+function appendReading(root,title,n,entry,summary,keepIntro=false){
  const [name,keywords,blocks]=entry;
- root.textContent='';
- root.append(node('h3',title+' · '+n+' «'+name+'»'));
+ if(!keepIntro){root.textContent='';root.append(node('h3',title+' · '+n+' «'+name+'»'));}
  const key=node('p',keywords);key.className='reading-keywords';root.append(key);
  if(summary){
   const card=node('div','');card.className='pair-summary';
@@ -313,6 +313,8 @@ function appendReading(root,title,n,entry,summary){
   root.append(part);
  });
 }
+const matrixPositionMeaning=[["Визитная карточка","Левая точка. Это первое впечатление: как вы входите в разговор, берётесь за новое дело и что в вашем поведении сразу замечают другие."],["Дар с рождения","Верхняя точка. Здесь ищем способность, которую легко принять за что-то обычное: другим она даётся с усилием, а вы пользуетесь ею почти не замечая."],["Задачи до 40 лет","Правая точка. Это не дедлайн, а символический ориентир: какой навык стоит развивать, чтобы увереннее справляться с задачами, которые повторяются в разных обстоятельствах."],["Кармический хвост","Нижняя точка. Это не приговор и не долг за прошлое. Здесь смотрим, в какой ситуации вы снова выбираете один и тот же ответ, и что можно попробовать вместо него."],["Зона комфорта","Центр карты. Это не призыв оставаться в привычном. Точка подсказывает, какой ритм, разговор или способ работы помогает собраться, когда всё идёт не по плану."],["Вклад в семью","Точка о том, что близкие получают от вас в повседневности: внимание, поддержку, инициативу или способность всех собрать."],["Семейный сценарий","Эта позиция показывает, на какой привычный способ реагировать стоит посмотреть внимательнее, когда дома повторяется один и тот же спор."],["Связь с родителями","Здесь полезно отделить то, чему вы научились у родителей, от правил, которые продолжают действовать по инерции."],["Денежный канал","Точка справа от центра связывает аркан с тем, за какой понятный результат к вам обращаются. Она не рассчитывает сумму дохода."],["Денежные привычки","Эта позиция про ежедневные решения в работе: где вы тратите лишние усилия и где ясная договорённость сберегла бы время."],["Рост дохода","Не прогноз прибыли, а подсказка, на каком звене искать улучшение: нужная задача, объяснение цены или качество готового результата."],["Вход в отношения","Точка показывает, как вы сближаетесь с человеком: что помогает открыться и какие сигналы вы можете понять не так."],["Динамика пары","Позиция у линии отношений. Сюда стоит смотреть, когда интерес уже взаимный, но трудно договариваться, слышать отказ или возвращаться к разговору после ссоры."],["Основа совместной жизни","Эта точка не про «идеального партнёра». Она про договорённости, благодаря которым обоим удобно жить вместе."],["Рабочий стиль","Смотрите не на профессию, а на условия, в которых вам проще выполнить задачу хорошо и не выгореть от самого процесса."],["Рабочие сильные стороны","Аркан в этой точке связываем с навыком, который приносит пользу другим и который у вас получается повторять, а не с разовой удачей."],["Направления в работе","Эта позиция помогает отобрать задачи для пробы, а не назначает вам одну подходящую профессию."],["Риск в работе","Здесь смотрим, где полезное качество начинает мешать. Например, тщательность помогает проверить результат, но может затянуть сдачу работы."],["Самореализация","Точка про результат, которым вы довольны сами, даже если его пока никто не похвалил."],["Потенциал","Эта позиция про сильную сторону, которую можно сделать надёжным навыком: понять, за счёт чего она срабатывает, и повторить."],["Что мешает двигаться","Здесь ищем не «плохое качество», а конкретное место, где стопорится дело: перед началом, при проверке или когда пора показать результат."],["Практический ориентир","Эта точка помогает выбрать, по какому признаку вы заметите продвижение: освоили приём, завершили дело или упростили жизнь себе и другим."]];
+const matrixPositionExamples={"1:12":"У 12-го аркана в этой позиции дар может проявляться так: когда остальные застряли в споре, вы замечаете точку зрения, с которой вопрос выглядит иначе. Проверьте, где это уже помогло. Обратная сторона: можно долго понимать всех и так и не сказать, чего хотите вы.","3:9":"С 9-м арканом в этой позиции присмотритесь к границе между отдыхом в одиночестве и молчанием, когда вам нужна поддержка. Самостоятельность помогает разобрать сложное; она же мешает, если вы ждёте, что другие сами догадаются о проблеме. Попробуйте попросить об одном конкретном действии, не объясняя всё с начала."};
 function show(index){
  selected=index;
  const stamp=++readingStamp;
@@ -322,14 +324,21 @@ function show(index){
   matrixEntries.forEach(x=>{x.article.hidden=x!==reading});
  }
  const el=reading?reading.body:$('insight');el.textContent='';
- const heading=reading?reading.title:labelList[index];
-
- el.append(node('h3',heading+' · '+(reading?values[index]+' «'+label+'»':label)),node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
+ const point=reading?matrixPositionMeaning[index]:null;
+ const heading=point?.[0]??(reading?reading.title:labelList[index]);
+ el.append(node('h3',heading+' · '+(reading?values[index]+' «'+label+'»':label)));
+ if(point){
+  const meaning=node('p','');meaning.className='matrix-position-meaning';
+  meaning.append(node('strong','Что означает эта точка: '),document.createTextNode(point[1]));el.append(meaning);
+  const example=matrixPositionExamples[index+':'+values[index]];
+  if(example)el.append(node('p',example));
+ }
+ el.append(node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
  if(mode==='personal'&&index<5){
   const n=values[index];
   exactReadings().then(catalog=>{
    if(stamp!==readingStamp)return;
-   appendReading(el,heading,n,catalog[index][n-1]);
+   appendReading(el,heading,n,catalog[index][n-1],null,!!point);
   }).catch(()=>{
    if(stamp!==readingStamp)return;
    const note=node('p','Полная трактовка не загрузилась. Краткое описание показано выше.');note.className='small';el.append(note);
@@ -424,7 +433,13 @@ $('calc').addEventListener('submit',e=>{
  $('insight').hidden=matrixUI;
  if(matrixUI)matrixEntries=window.D22MatrixTopics.build(topics,readingList,values,node,openMatrixReading);
  const fullMap=matrixUI&&!!window.D22PersonalMap;
- if(fullMap)window.D22PersonalMap.render(map,$('map-panel'),values,reduce,catalog,node,openMatrixReading);
+ if(fullMap){
+  window.D22PersonalMap.render(map,$('map-panel'),values,reduce,catalog,node,openMatrixReading);
+  for(const button of map.querySelectorAll('button[data-position]')){
+   const i=Number(button.dataset.position),title=matrixPositionMeaning[i][0]+': аркан '+values[i];
+   button.setAttribute('aria-label',title);button.title=title;
+  }
+ }
  box.hidden=mode!=='pair';
  values.forEach((value,i)=>{
   if(mode==='calendar'||mode==='daily'||mode==='year'||fullMap||(matrixUI&&i>=5))return;
