@@ -98,7 +98,7 @@ window.D22PersonalMap=(()=>{
   }
   return values;
  }
- function positionMap(panel,scale,values,reduce,catalog,node,openReading){
+ function positionMap(panel,scale,values,reduce,catalog,node,openReading,onSharePoint){
   const legacy=node('section','');legacy.hidden=true;legacy.append(...panel.childNodes);
   const scope=node('section','');scope.className='reference-matrix';
   const switcher=node('div','');switcher.className='reference-matrix-switch';
@@ -132,6 +132,7 @@ window.D22PersonalMap=(()=>{
    if(key==='T'||key==='S'){b.dataset.zone='chakra';b.style.setProperty('--arcana-color',key==='T'?'#227247':'#6f488f');}
    if(['F','G','H','I'].includes(key))b.classList.add('full-map-corner');
    const reveal=()=>{
+    onSharePoint?.(title,number,meaning);
     for(const c of controls)c.setAttribute('aria-pressed',String(c===b));
     const textLine=(heading,copy)=>{const p=node('p','');p.append(node('strong',heading+' '),document.createTextNode(copy));return p};
     note.replaceChildren(node('h3',title+' · '+number+' «'+arcana[0]+'»'),
@@ -155,7 +156,7 @@ window.D22PersonalMap=(()=>{
   panel.append(node('h3','Карта позиций'),switcher,scope,legacy);activate(true);
  }
 
- function render(map,panel,v,reduce,catalog,node,openReading){
+ function render(map,panel,v,reduce,catalog,node,openReading,onSharePoint){
   const entries=points(v,reduce),scale=ageScale(v,reduce);
   const controls=node('div','');controls.className='full-map-controls';
   const label=node('label','Тема карты'),choice=node('select','');
@@ -194,6 +195,7 @@ window.D22PersonalMap=(()=>{
     for(const x of buttons)if(x.pt.zone==='chakra')x.btn.setAttribute('aria-pressed','false');
     if(pt.index!==undefined){openReading(pt.index);return}
     const [name,theme,practice]=catalog[pt.value-1];
+    onSharePoint?.(pt.title,pt.value,theme);
     btn.setAttribute('aria-pressed','true');
     note.replaceChildren(node('h3',pt.title+' · '+pt.value+' «'+name+'»'),
      node('p',theme+'. '+practice),node('p','Это символическая трактовка, не оценка здоровья.'));
@@ -209,7 +211,7 @@ window.D22PersonalMap=(()=>{
   const title=node('h3','Карта матрицы');
   const hint=node('p','Нажмите на аркан, чтобы открыть его трактовку.');hint.className='small';
   panel.replaceChildren(title,controls,map,hint,legend,note,help,ages);
-  positionMap(panel,scale,v,reduce,catalog,node,openReading);
+  positionMap(panel,scale,v,reduce,catalog,node,openReading,onSharePoint);
  }
- return {render,points,ageScale,perimeter};
+ return {render,points,ageScale,perimeter,referenceValues};
 })();
