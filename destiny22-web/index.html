@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
-<meta name="destiny22-shell" content="pwa-20261214-matrix1">
+<meta name="destiny22-shell" content="pwa-20261214-fullmap1">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
@@ -70,6 +70,22 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .matrix-reading-body h4{margin:.32rem 0 0;font-size:1rem}.matrix-reading-body p{margin:0}.matrix-reading-body h3{font-size:1.22rem}
 .matrix-topic-back{justify-self:start;margin-top:.3rem}
 @media(max-width:520px){.matrix-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.full-personal-map{width:min(100%,610px);aspect-ratio:1;background:white;margin:.6rem auto 0}
+#map-panel>h3{margin-top:1.15rem;font-size:1.2rem}
+.full-map-controls{max-width:23rem;margin:.5rem 0 0}.full-map-controls label{font-size:.88rem}
+.full-map-point{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:0;width:4.73%;aspect-ratio:1;border:1px solid #6f5c80;border-radius:50%;line-height:1;font-size:clamp(8px,2.4vw,16px);padding:0;background:#fff;color:#2c1f3a;font-weight:750}
+.full-map-point.full-map-corner{width:6.71%;font-size:clamp(9px,2.65vw,19px)}
+.full-map-point[data-zone="main"]{width:8.58%;font-size:clamp(11px,3.55vw,25px)}
+.full-map-point[data-zone="main"],.full-map-point[data-zone="chakra"]{background:var(--arcana-color);color:white;border-color:white}
+.full-map-point.full-map-center{color:#291f38}
+.full-map-point[aria-pressed=true]{outline:2px solid #244fc2;z-index:2}
+.full-map-legend{display:grid;gap:.22rem;font-size:.86rem;color:var(--muted);margin:.65rem 0 .45rem}
+.full-map-legend p{margin:0}.full-map-legend p:not(:last-child){border-left:3px solid;padding-left:.6rem}
+.full-map-list{border-top:1px solid var(--line);margin-top:.4rem;font-size:.9rem}
+.full-map-age-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.6rem}
+.full-map-age-list section{border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem}
+.full-map-age-list h4{margin:0}.full-map-age-list p{margin:.3rem 0 0}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><a class="studio" href="https://destiny22-backend-destiny22.msk1.amvera.tech/web/account">Войти · Premium</a></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
@@ -107,6 +123,7 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <script src="free-readings-v1.js"></script>
 <script src="pair-map-v1.js"></script>
 <script src="matrix-topics-v1.js"></script>
+<script src="personal-map-v1.js"></script>
 <script>
 'use strict';
 
@@ -406,9 +423,11 @@ $('calc').addEventListener('submit',e=>{
  readingList.hidden=!matrixUI;
  $('insight').hidden=matrixUI;
  if(matrixUI)matrixEntries=window.D22MatrixTopics.build(topics,readingList,values,node,openMatrixReading);
+ const fullMap=matrixUI&&!!window.D22PersonalMap;
+ if(fullMap)window.D22PersonalMap.render(map,$('map-panel'),values,reduce,catalog,node,openMatrixReading);
  box.hidden=mode!=='pair';
  values.forEach((value,i)=>{
-  if(mode==='calendar'||mode==='daily'||mode==='year'||(matrixUI&&i>=5))return;
+  if(mode==='calendar'||mode==='daily'||mode==='year'||fullMap||(matrixUI&&i>=5))return;
   const inMap=mode==='personal'&&i<5,b=node('button','');
   b.type='button';b.className=inMap?'map-point':'point';b.dataset.position=i;
   b.setAttribute('aria-label',labelList[i]+': '+value);
