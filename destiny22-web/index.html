@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
-<meta name="destiny22-shell" content="pwa-20261214-pair1">
+<meta name="destiny22-shell" content="pwa-20261214-matrix1">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
@@ -60,6 +60,16 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .pair-point-note p,.pair-deep-topic p{margin:.5rem 0}.pair-deep-topic summary:before{flex:none}
 .pair-point-list summary{margin-top:.45rem;font-size:.88rem}.pair-point-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.35rem}
 .pair-point-buttons button{background:white;border:1px solid var(--line);border-radius:8px;min-height:44px;color:var(--ink);font-size:.875rem}
+
+.matrix-topic-group{margin:1rem 0 0}.matrix-topic-group h3{margin:0 0 .6rem;font-size:1.13rem}
+.matrix-topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.55rem}
+.matrix-topic-tile{min-width:0;min-height:84px;display:grid;align-content:center;justify-items:start;gap:.22rem;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.65rem .75rem;color:var(--ink);font-weight:680;line-height:1.25;overflow-wrap:anywhere}
+.matrix-topic-tile strong{display:grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:8px;background:var(--light);color:var(--accent);font-size:.94rem;padding:0 .2rem}
+.matrix-topic-tile[aria-pressed=true]{border-color:#6889e4;background:var(--light)}
+.matrix-topic-reading{scroll-margin-top:.75rem}.matrix-reading-body{display:grid;gap:.65rem}
+.matrix-reading-body h4{margin:.32rem 0 0;font-size:1rem}.matrix-reading-body p{margin:0}.matrix-reading-body h3{font-size:1.22rem}
+.matrix-topic-back{justify-self:start;margin-top:.3rem}
+@media(max-width:520px){.matrix-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><a class="studio" href="https://destiny22-backend-destiny22.msk1.amvera.tech/web/account">Войти · Premium</a></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
@@ -89,13 +99,14 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <section id="result" class="card" aria-labelledby="result-title" hidden>
 <div class="result-head"><div><h2 id="result-title" tabindex="-1"></h2><p id="summary" class="small"></p></div><div id="number" class="number" aria-hidden="true"></div></div>
 <div id="pair-report" hidden></div><div id="map-panel" hidden><div id="map" class="matrix-map" role="group" aria-label="Карта пяти основных позиций"><svg viewBox="0 0 360 328" preserveAspectRatio="none" aria-hidden="true"><path d="M180 31 293 161 180 287 67 161Z M180 31V287 M67 161H293" stroke="#a9bbee" stroke-width="2" fill="none"/></svg></div><p class="small map-hint">Нажмите на число, чтобы прочитать трактовку под картой.</p></div><div class="positions" id="positions" aria-label="Позиции матрицы"></div>
-<div class="insight" id="insight" tabindex="-1"></div><div id="topics" class="topic-block" hidden><details><summary>Показать дополнительные точки</summary><p class="small">Род, деньги, отношения, профессия и самореализация. Здесь доступны краткие трактовки, не полные разборы.</p><div id="topic-points" class="positions"></div></details></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
+<div class="insight" id="insight" tabindex="-1"></div><div id="topics" class="topic-block" hidden><div id="topic-points"></div></div><div id="matrix-readings" hidden></div><div class="share"><button type="button" class="secondary" id="share">Поделиться результатом</button><p class="small" id="feedback" aria-live="polite"></p></div>
 </section>
 <aside><details><summary>Как добавить на экран iPhone</summary><p>Откройте страницу в Safari: «Поделиться» → «На экран Домой» → «Добавить». После установки откройте Destiny 22 с иконки при включённом интернете и дождитесь сообщения о готовности. Вход и оплата требуют интернета.</p><p id="offline-ready" class="small" role="status" hidden>Бесплатные расчёты готовы к работе без интернета.</p></details><p>Это нумерологическая интерпретация для размышления, а не научный прогноз или консультация.</p></aside>
 </main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
 <script src="matrix-readings-v1.js"></script>
 <script src="free-readings-v1.js"></script>
 <script src="pair-map-v1.js"></script>
+<script src="matrix-topics-v1.js"></script>
 <script>
 'use strict';
 
@@ -135,7 +146,7 @@ const $=id=>document.getElementById(id);
 const titles={personal:['Личная матрица','Введите дату рождения, чтобы увидеть пять основных позиций.'],pair:['Совместимость пары','Укажите две даты, чтобы увидеть общую тему и другие позиции пары.'],daily:['Энергия дня','Введите дату рождения, чтобы получить расчёт на сегодня по местному времени.'],calendar:['Личный календарь','Введите дату рождения и выберите день для персонального расчёта.'],year:['Темы личного года','Выберите дату рождения и возраст, за который хотите прочитать разбор.']};
 const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Общий опыт','Совместный вектор','Главная тема'],daily:['Энергия дня'],calendar:['Энергия выбранного дня'],year:['Личный год']};
 const mapXY=[[18.6,49],[50,9.5],[81.4,49],[50,87.5],[50,49]];
-let labelList=[];
+let labelList=[],matrixEntries=[];
 let mode='personal', values=[], selected=0, editing=null, readingStamp=0, readingLoad=null, freeLoad=null, yearLoad=null, yearBirth='';
 const storageKey='codora.destiny22.profiles.v1';
 function readProfiles(){
@@ -289,18 +300,25 @@ function show(index){
  selected=index;
  const stamp=++readingStamp;
  const [label,theme,practice,relation]=catalog[values[index]-1];
- const el=$('insight');el.textContent='';
+ const reading=mode==='personal'?matrixEntries[index]:null;
+ if(reading){
+  matrixEntries.forEach(x=>{x.article.hidden=x!==reading});
+ }
+ const el=reading?reading.body:$('insight');el.textContent='';
+ const heading=reading?reading.title:labelList[index];
 
- el.append(node('h3',labelList[index]+' · '+label),node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
+ el.append(node('h3',heading+' · '+(reading?values[index]+' «'+label+'»':label)),node('p',theme+'.'),node('p',mode==='pair'?relation:practice));
  if(mode==='personal'&&index<5){
   const n=values[index];
   exactReadings().then(catalog=>{
    if(stamp!==readingStamp)return;
-   appendReading(el,labelList[index],n,catalog[index][n-1]);
+   appendReading(el,heading,n,catalog[index][n-1]);
   }).catch(()=>{
    if(stamp!==readingStamp)return;
    const note=node('p','Полная трактовка не загрузилась. Краткое описание показано выше.');note.className='small';el.append(note);
   });
+ }else if(reading&&index>=5){
+  window.D22MatrixTopics.fill(el,index,catalog[values[index]-1],node);
  }else if(mode==='year'){
   const n=values[index];
   yearReadings().then(entries=>{
@@ -332,6 +350,12 @@ $('first').addEventListener('input',()=>{
  }
 });
 useCurrent();
+function openMatrixReading(i){
+ show(i);
+ const target=matrixEntries[i]?.article||$('insight');
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'start'});
+}
 function invalid(input,message){$('error').textContent=message;$('error').hidden=false;input.setAttribute('aria-invalid','true');input.focus()}
 $('calc').addEventListener('submit',e=>{
  e.preventDefault();reset();
@@ -375,16 +399,22 @@ $('calc').addEventListener('submit',e=>{
  box.textContent='';topics.textContent='';
  for(const old of Array.from(map.querySelectorAll('button')))old.remove();
  $('map-panel').hidden=mode!=='personal';$('topics').hidden=mode!=='personal';
- if(mode==='personal')$('topics').querySelector('details').open=false;
+ const matrixUI=mode==='personal'&&!!window.D22MatrixTopics;
+ const readingList=$('matrix-readings');
+ matrixEntries=[];
+ readingList.replaceChildren();
+ readingList.hidden=!matrixUI;
+ $('insight').hidden=matrixUI;
+ if(matrixUI)matrixEntries=window.D22MatrixTopics.build(topics,readingList,values,node,openMatrixReading);
  box.hidden=mode!=='pair';
  values.forEach((value,i)=>{
-  if(mode==='calendar'||mode==='daily'||mode==='year')return;
+  if(mode==='calendar'||mode==='daily'||mode==='year'||(matrixUI&&i>=5))return;
   const inMap=mode==='personal'&&i<5,b=node('button','');
   b.type='button';b.className=inMap?'map-point':'point';b.dataset.position=i;
   b.setAttribute('aria-label',labelList[i]+': '+value);
   if(inMap){b.style.left=mapXY[i][0]+'%';b.style.top=mapXY[i][1]+'%'}
   b.append(node('strong',value),node('span',labelList[i]));
-  b.addEventListener('click',()=>{show(i);if(mode==='personal')$('insight').focus()});
+  b.addEventListener('click',()=>{if(mode==='personal')openMatrixReading(i);else show(i)});
   (inMap?map:mode==='personal'?topics:box).append(b);
  });
  show(headline);$('result').hidden=false;
