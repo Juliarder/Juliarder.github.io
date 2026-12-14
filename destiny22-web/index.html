@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="theme-color" content="#f4f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Destiny 22"><meta name="description" content="Матрица судьбы, совместимость и энергия дня. Бесплатная веб-версия Destiny 22 от Codora Studio.">
-<meta name="destiny22-shell" content="pwa-20261214-pointset2">
+<meta name="destiny22-shell" content="pwa-20261214-pairpop1">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Destiny 22 · Матрица судьбы онлайн</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234571e5'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E22%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .profile-edit{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:.85rem;background:#f7f9ff}
 .profile-edit .primary{margin:.65rem 0 0}.profile-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-top:.54rem}
 .profile-controls label{flex:1 1 13rem}.profile-controls button{flex:0 1 auto}
-#pair-choice{grid-column:1/-1}
+
 
 .reading-keywords{font-size:.875rem;color:var(--muted);margin:0 0 .25rem}.reading-block{border-top:1px solid var(--line);padding:.8rem 0 0}
 .reading-block summary{min-height:44px;font-size:1.04rem;line-height:1.3}
@@ -89,6 +89,14 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 .full-map-age-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.6rem}
 .full-map-age-list section{border:1px solid var(--line);border-radius:10px;padding:.5rem .65rem}
 .full-map-age-list h4{margin:0}.full-map-age-list p{margin:.3rem 0 0}
+
+.pair-arcana.pair-tight{width:3.85%;font-size:clamp(7px,2.1vw,12px)}
+.pair-popup{width:min(calc(100% - 2rem),480px);max-height:calc(100% - 2rem);padding:1.35rem;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 12px 45px #25163433;overflow:auto}
+.pair-popup::backdrop{background:#24212b69;backdrop-filter:blur(3px)}
+.pair-popup-header{display:flex;align-items:center;gap:.7rem;padding-right:2.1rem;margin-bottom:.75rem}
+.pair-popup-number{flex:none;display:grid;place-items:center;min-width:2.5rem;height:2.5rem;border-radius:50%;background:#e8d384;color:#3b3215;font-weight:800}
+.pair-popup-meta{font-size:.82rem;color:var(--muted);margin-top:.15rem}.pair-popup-description{line-height:1.55}
+.pair-popup-close{position:absolute;top:.42rem;right:.42rem;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#f3f1f5;color:var(--ink);font-size:1.15rem;cursor:pointer}
 </style></head>
 <body><header><div class="bar"><div class="identity"><span class="mark" aria-hidden="true">22</span>Destiny 22</div><a class="studio" href="https://destiny22-backend-destiny22.msk1.amvera.tech/web/account">Войти · Premium</a></div></header>
 <main><section class="hero"><span class="tag">Бесплатно · без аккаунта</span><h1>Матрица судьбы</h1><p class="sub">Получите личный разбор, сравните две даты рождения или посмотрите, на чём сосредоточиться сегодня.</p></section>
@@ -99,7 +107,6 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 <label id="first-label"><span id="first-caption">Ваша дата рождения</span><input id="first" type="date" min="1900-01-01" required></label>
 <label id="calendar-label" hidden>Дата для расчёта<input id="calendar-date" type="date" min="1900-01-01" max="2099-12-31" disabled></label>
 <label id="year-label" hidden>Возраст и год начала периода<select id="year-age" disabled aria-describedby="year-help"></select></label>
-<label id="pair-choice" hidden>Подставить дату из сохранённого профиля<select id="pair-profile" disabled><option value="">Ввести дату вручную</option></select></label>
 <label id="second-label" hidden>Дата рождения второго партнёра<input id="second" type="date" min="1900-01-01" disabled></label></div>
 <p id="year-help" class="small" hidden>Личный год начинается в день рождения, а не 1 января.</p>
 <p id="error" class="error" role="alert" hidden></p>
@@ -124,9 +131,9 @@ select{display:block;width:100%;min-height:48px;margin-top:.35rem;border:1px sol
 </main><footer>Destiny 22 от Codora Studio · <a href="https://www.rustore.ru/catalog/app/ru.destiny22.app">Версия для Android в RuStore</a></footer>
 <script src="matrix-readings-v1.js"></script>
 <script src="free-readings-v1.js"></script>
-<script src="pair-map-v1.js"></script>
+<script src="pair-map-v1.js?v=pairpop1"></script>
 <script src="matrix-topics-v1.js"></script>
-<script src="personal-map-v1.js?v=pointset2"></script>
+<script src="personal-map-v1.js?v=pairpop1"></script>
 <script>
 'use strict';
 
@@ -167,6 +174,7 @@ const titles={personal:['Личная матрица','Введите дату �
 const names={personal:['Характер','Ценности','Опыт','Путь','Центр'],pair:['Общение','Ценности','Общий опыт','Совместный вектор','Главная тема'],daily:['Энергия дня'],calendar:['Энергия выбранного дня'],year:['Личный год']};
 const mapXY=[[18.6,49],[50,9.5],[81.4,49],[50,87.5],[50,49]];
 let labelList=[],matrixEntries=[];
+let sharingPoint=null;
 let mode='personal', values=[], selected=0, editing=null, readingStamp=0, readingLoad=null, freeLoad=null, yearLoad=null, yearBirth='';
 const storageKey='codora.destiny22.profiles.v1';
 function readProfiles(){
@@ -188,9 +196,7 @@ function populate(select,entries,selectedId){
  select.value=entries.some(x=>x.id===selectedId)?selectedId:'';
 }
 function syncPair(){
- const s=$('pair-profile'),inPair=mode==='pair';
- $('pair-choice').hidden=!inPair||s.options.length<2;
- s.disabled=$('pair-choice').hidden;
+ const inPair=mode==='pair';
  $('second-label').hidden=!inPair;
  $('second').disabled=!inPair;
  $('second').required=inPair;
@@ -198,9 +204,7 @@ function syncPair(){
  $('calc-submit').textContent=inPair?'Посмотреть совместимость':'Рассчитать';
 }
 function renderProfiles(){
- const preferred=$('pair-profile').value;
  populate($('saved-profile'),state.records,state.active);
- populate($('pair-profile'),state.records.filter(x=>x.id!==state.active),preferred);
  $('profile-tools').hidden=!findProfile(state.active);
  syncPair();
 }
@@ -224,12 +228,6 @@ $('saved-profile').addEventListener('change',()=>{
  if(!persist({...state,active:$('saved-profile').value})){renderProfiles();return}
  $('profile-editor').hidden=true;editing=null;useCurrent();
 });
-$('pair-profile').addEventListener('change',()=>{
- const other=findProfile($('pair-profile').value);
- if(other)$('second').value=other.birth;
- reset();
-});
-$('second').addEventListener('input',()=>{ $('pair-profile').value=''; });
 $('delete-profile').addEventListener('click',()=>{
  const p=findProfile(state.active);if(!p||!confirm('Удалить профиль «'+p.name+'» из этого браузера?'))return;
  if(!persist({records:state.records.filter(x=>x.id!==p.id),active:''}))return;
@@ -249,7 +247,7 @@ $('profile-editor').addEventListener('submit',e=>{
  if(!persist({records,active:id}))return;
  $('profile-editor').hidden=true;editing=null;useCurrent();$('profile-feedback').textContent='Профиль сохранён в этом браузере.';
 });
-function reset(){ readingStamp++; $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid');$('calendar-date').removeAttribute('aria-invalid');$('year-age').removeAttribute('aria-invalid'); }
+function reset(){ sharingPoint=null; readingStamp++; $('result').hidden=true;$('error').hidden=true;$('feedback').textContent='';$('first').removeAttribute('aria-invalid');$('second').removeAttribute('aria-invalid');$('calendar-date').removeAttribute('aria-invalid');$('year-age').removeAttribute('aria-invalid'); }
 function setMode(m){mode=m;reset();document.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('calc-title').textContent=titles[m][0];$('calc-note').textContent=titles[m][1];$('second-label').hidden=m!=='pair';$('second').disabled=m!=='pair';$('second').required=m==='pair';syncCalendar();syncPair();syncYear();}
 function syncYear(){
  const on=mode==='year', field=$('year-age'), value=$('first').value,b=date(value);
@@ -318,7 +316,7 @@ function appendReading(root,title,n,entry,summary,keepIntro=false){
 const matrixPositionMeaning=[["Визитная карточка","Левая точка. Это первое впечатление: как вы входите в разговор, берётесь за новое дело и что в вашем поведении сразу замечают другие."],["Дар с рождения","Верхняя точка. Здесь ищем способность, которую легко принять за что-то обычное: другим она даётся с усилием, а вы пользуетесь ею почти не замечая."],["Задачи до 40 лет","Правая точка. Это не дедлайн, а символический ориентир: какой навык стоит развивать, чтобы увереннее справляться с задачами, которые повторяются в разных обстоятельствах."],["Кармический хвост","Нижняя точка. Это не приговор и не долг за прошлое. Здесь смотрим, в какой ситуации вы снова выбираете один и тот же ответ, и что можно попробовать вместо него."],["Зона комфорта","Центр карты. Это не призыв оставаться в привычном. Точка подсказывает, какой ритм, разговор или способ работы помогает собраться, когда всё идёт не по плану."],["Вклад в семью","Точка о том, что близкие получают от вас в повседневности: внимание, поддержку, инициативу или способность всех собрать."],["Семейный сценарий","Эта позиция показывает, на какой привычный способ реагировать стоит посмотреть внимательнее, когда дома повторяется один и тот же спор."],["Связь с родителями","Здесь полезно отделить то, чему вы научились у родителей, от правил, которые продолжают действовать по инерции."],["Денежный канал","Точка справа от центра связывает аркан с тем, за какой понятный результат к вам обращаются. Она не рассчитывает сумму дохода."],["Денежные привычки","Эта позиция про ежедневные решения в работе: где вы тратите лишние усилия и где ясная договорённость сберегла бы время."],["Рост дохода","Не прогноз прибыли, а подсказка, на каком звене искать улучшение: нужная задача, объяснение цены или качество готового результата."],["Вход в отношения","Точка показывает, как вы сближаетесь с человеком: что помогает открыться и какие сигналы вы можете понять не так."],["Динамика пары","Позиция у линии отношений. Сюда стоит смотреть, когда интерес уже взаимный, но трудно договариваться, слышать отказ или возвращаться к разговору после ссоры."],["Основа совместной жизни","Эта точка не про «идеального партнёра». Она про договорённости, благодаря которым обоим удобно жить вместе."],["Рабочий стиль","Смотрите не на профессию, а на условия, в которых вам проще выполнить задачу хорошо и не выгореть от самого процесса."],["Рабочие сильные стороны","Аркан в этой точке связываем с навыком, который приносит пользу другим и который у вас получается повторять, а не с разовой удачей."],["Направления в работе","Эта позиция помогает отобрать задачи для пробы, а не назначает вам одну подходящую профессию."],["Риск в работе","Здесь смотрим, где полезное качество начинает мешать. Например, тщательность помогает проверить результат, но может затянуть сдачу работы."],["Самореализация","Точка про результат, которым вы довольны сами, даже если его пока никто не похвалил."],["Потенциал","Эта позиция про сильную сторону, которую можно сделать надёжным навыком: понять, за счёт чего она срабатывает, и повторить."],["Что мешает двигаться","Здесь ищем не «плохое качество», а конкретное место, где стопорится дело: перед началом, при проверке или когда пора показать результат."],["Практический ориентир","Эта точка помогает выбрать, по какому признаку вы заметите продвижение: освоили приём, завершили дело или упростили жизнь себе и другим."]];
 const matrixPositionExamples={"1:12":"У 12-го аркана в этой позиции дар может проявляться так: когда остальные застряли в споре, вы замечаете точку зрения, с которой вопрос выглядит иначе. Проверьте, где это уже помогло. Обратная сторона: можно долго понимать всех и так и не сказать, чего хотите вы.","3:9":"С 9-м арканом в этой позиции присмотритесь к границе между отдыхом в одиночестве и молчанием, когда вам нужна поддержка. Самостоятельность помогает разобрать сложное; она же мешает, если вы ждёте, что другие сами догадаются о проблеме. Попробуйте попросить об одном конкретном действии, не объясняя всё с начала."};
 function show(index){
- selected=index;
+ sharingPoint=null; selected=index;
  const stamp=++readingStamp;
  const [label,theme,practice,relation]=catalog[values[index]-1];
  const reading=mode==='personal'?matrixEntries[index]:null;
@@ -420,7 +418,7 @@ $('calc').addEventListener('submit',e=>{
  const box=$('positions'),map=$('map'),topics=$('topic-points'),report=$('pair-report');
  report.hidden=true;report.replaceChildren();
  if(mode==='pair'&&window.D22Pair){
-  window.D22Pair.render(report,personal(a),personal(b),reduce,catalog,node);
+  window.D22Pair.render(report,personal(a),personal(b),reduce,catalog,node,setSharePoint);
   report.hidden=false;
   $('summary').textContent='Расчёт готов. Ниже три карты и 12 разделов разбора.';
  }
@@ -436,7 +434,7 @@ $('calc').addEventListener('submit',e=>{
  if(matrixUI)matrixEntries=window.D22MatrixTopics.build(topics,readingList,values,node,openMatrixReading);
  const fullMap=matrixUI&&!!window.D22PersonalMap;
  if(fullMap){
-  window.D22PersonalMap.render(map,$('map-panel'),values,reduce,catalog,node,openMatrixReading);
+  window.D22PersonalMap.render(map,$('map-panel'),values,reduce,catalog,node,openMatrixReading,setSharePoint);
   for(const button of map.querySelectorAll('button[data-position]')){
    const i=Number(button.dataset.position),title=matrixPositionMeaning[i][0]+': аркан '+values[i];
    button.setAttribute('aria-label',title);button.title=title;
@@ -462,9 +460,10 @@ $('calc').addEventListener('submit',e=>{
   requestAnimationFrame(()=>{if(mode==='pair'&&!$('result').hidden)heading.scrollIntoView({block:'start',behavior:'instant'})});
  }else heading.focus();
 });
+function setSharePoint(title,energy,summary){sharingPoint={title,energy,summary};}
 $('share').addEventListener('click',async()=>{
- const energy=values[selected],entry=catalog[energy-1];
- const text='Destiny 22: '+labelList[selected]+' '+energy+' · '+entry[0]+'\n'+entry[1]+'\n'+location.href.split(/[?#]/)[0];
+ const energy=sharingPoint?.energy??values[selected],entry=catalog[energy-1];
+ const text='Destiny 22: '+(sharingPoint?.title??labelList[selected])+' '+energy+' · '+entry[0]+'\n'+(sharingPoint?.summary??entry[1])+'\n'+location.origin+location.pathname;
  try {if(navigator.share){await navigator.share({text});return}} catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);$('feedback').textContent='Результат скопирован без даты рождения.'}catch{$('feedback').textContent=text}
 });
