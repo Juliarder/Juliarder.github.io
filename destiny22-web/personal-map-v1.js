@@ -58,7 +58,7 @@ window.D22PersonalMap=(()=>{
    const [dx,dy]=[x2-x,y2-y],l=Math.hypot(dx,dy),nx=dy/l,ny=-dx/l;
    let angle=Math.atan2(dy,dx)*180/Math.PI;if(angle>90)angle-=180;if(angle< -90)angle+=180;
    const radial=Math.hypot(x-50,y-49),lx=Math.max(2.4,Math.min(97.6,x+(x-50)*2.65/radial)),ly=Math.max(2.2,Math.min(97.8,y+(y-49)*2.65/radial));
-   const marker=text(lx,ly,age,{'font-weight':700,'font-size':2.4});marker.dataset.decade=age;root.append(marker);
+   const marker=text(lx,ly,age,{'font-weight':700,'font-size':2.05});marker.dataset.decade=age;root.append(marker);
    periods.forEach(([s,e,n],j)=>{
     const a=x+dx*(j+1)/8,b=y+dy*(j+1)/8;
     const group=svg('g',{transform:'translate('+a+' '+b+') rotate('+angle+')'});
@@ -66,7 +66,7 @@ window.D22PersonalMap=(()=>{
     const sign=(nx*-Math.sin(angle*Math.PI/180)+ny*Math.cos(angle*Math.PI/180))>=0?1:-1;
     group.append(trace('M0 -.60V.60','#6d6474',.16),
      text(0,sign*1.52,n,{'font-size':2.18,'font-weight':780,fill:'#702dac'}),
-     text(0,-sign*1.25,s===e?s:s+'–'+e,{'font-size':1.68}));
+     text(0,-sign*1.25,s===e?s:s+'–'+e,{'font-size':1.4}));
     root.append(group);
    });
   }
