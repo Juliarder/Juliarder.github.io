@@ -1,13 +1,13 @@
 'use strict';
 const prefix='codora-destiny22-offline-';
-const cacheName=prefix+'20261215-lovepreview1';
+const cacheName=prefix+'20261215-basics1';
 const base=self.registration.scope;
 const main=new URL('index.html',base).href;
 const staticFiles=new Set(['app.webmanifest','icon-180.png','icon-192.png','icon-512.png','matrix-readings-v1.js','free-readings-v1.js','pair-map-v1.js?v=pairpop1','matrix-topics-v1.js','personal-map-v1.js?v=pairpop1'].map(x=>new URL(x,base).href));
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const shell=await fetch(main,{cache:'reload',credentials:'omit',redirect:'error'});
-  if(!shell.ok||!(await shell.clone().text()).includes('<meta name="destiny22-shell" content="pwa-20261215-lovepreview1">'))throw Error('Shell not ready');
+  if(!shell.ok||!(await shell.clone().text()).includes('<meta name="destiny22-shell" content="pwa-20261215-basics1">'))throw Error('Shell not ready');
   const mapUrl=new URL('personal-map-v1.js?v=pairpop1',base).href;
   const map=await fetch(mapUrl,{cache:'reload',credentials:'omit',redirect:'error'});
   if(!map.ok||!(await map.clone().text()).includes("text(reference?70:65.2,reference?52.8:54.3,'$',"))throw Error('Map not ready');
